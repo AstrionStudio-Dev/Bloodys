@@ -386,7 +386,7 @@ class DiscordPresenceTest {
             str(activity, "state"),
         )
         assertEquals(
-            "Bloody's World \u00B7 Paused \u00B7 Hi-Res Lossless \u00B7 24-bit \u00B7 96 kHz",
+            "Listening on Bloody's World \u00B7 Paused \u00B7 Hi-Res Lossless \u00B7 24-bit \u00B7 96 kHz",
             str(activity["assets"], "small_text"),
         )
         assertFalse(
