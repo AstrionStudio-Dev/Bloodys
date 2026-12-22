@@ -100,7 +100,7 @@
     <string name="settings_section_app_icon">アプリアイコン</string>
     <string name="settings_app_icon_sub">ホーム画面 &amp; アプリ内ロゴを選択</string>
     <string name="app_icon_default">デフォルト</string>
-    <string name="app_icon_default_sub">Official Bloody\'s World 3D Blue</string>
+    <string name="app_icon_default_sub">Official Bloody\'s World Crimson</string>
     <string name="app_icon_desktop">デスクトップ</string>
     <string name="app_icon_desktop_sub">Bloody\'s World デスクトップ プレーヤー版</string>
     <string name="app_icon_white">純粋な白</string>
@@ -281,7 +281,7 @@
     <string name="settings_check_updates">アップデートを確認</string>
     <string name="settings_source_code">ソースコード</string>
     <string name="settings_desktop_app">デスクトップアプリをダウンロード</string>
-    <string name="about_made_by">Made by Bloody\'s World Team</string>
+    <string name="about_made_by">Made by Bloody.exe</string>
     <!-- Common dialog buttons -->
     <string name="common_cancel">キャンセル</string>
     <string name="common_done">完了</string>

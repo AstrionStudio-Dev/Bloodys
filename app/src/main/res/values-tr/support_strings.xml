@@ -5,7 +5,7 @@
     <string name="support_headline">Bloody\'s World\'in geliştirilmesini destekleyin!</string>
     <string name="support_body">Bloody\'s World sonsuza dek ücretsiz kalacaktır. Bir yıldız veya herhangi bir bağış müziğin akmaya devam etmesine yardımcı olur. Burada olduğunuz için teşekkürler.</string>
     <string name="support_donate">Bağış yap</string>
-    <string name="support_star">Depoya yıldız ver</string>
+    <string name="support_star">Discord Support</string>
     <string name="support_opt_out">Bir daha gösterme</string>
     <string name="support_close">Destek kartını kapat</string>
     <plurals name="support_close_countdown">

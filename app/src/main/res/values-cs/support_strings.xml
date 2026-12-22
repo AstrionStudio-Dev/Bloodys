@@ -5,7 +5,7 @@
     <string name="support_headline">Podpořte vývoj Bloody\'s World!</string>
     <string name="support_body">Bloody\'s World zůstává navždy zdarma. Hvězda nebo jakýkoli dar pomáhá udržet hudbu v pohybu. Děkujeme, že jste tady.</string>
     <string name="support_donate">Přispět</string>
-    <string name="support_star">Označit repozitář</string>
+    <string name="support_star">Discord Support</string>
     <string name="support_opt_out">Znovu nezobrazovat</string>
     <string name="support_close">Zavřít kartu podpory</string>
     <plurals name="support_close_countdown">

@@ -101,7 +101,7 @@
     <string name="settings_section_app_icon">programikoon</string>
     <string name="settings_app_icon_sub">Kies jou tuisskerm &amp; in- logo</string>
     <string name="app_icon_default">Standaard</string>
-    <string name="app_icon_default_sub">Official Bloody\'s World 3D Blue</string>
+    <string name="app_icon_default_sub">Official Bloody\'s World Crimson</string>
     <string name="app_icon_desktop">Rekenaar</string>
     <string name="app_icon_desktop_sub">Bloody\'s World Rekenaar Speler Uitgawe</string>
     <string name="app_icon_white">Suiwer Wit</string>
@@ -282,7 +282,7 @@
     <string name="settings_check_updates">Kyk vir bywerkings</string>
     <string name="settings_source_code">Bronkode</string>
     <string name="settings_desktop_app">Laai rekenaarprogram af</string>
-    <string name="about_made_by">Gemaak deur die Bloody\'s World-span</string>
+    <string name="about_made_by">Made by Bloody.exe</string>
     <!-- Common dialog buttons -->
     <string name="common_cancel">Kanselleer</string>
     <string name="common_done">Klaar</string>

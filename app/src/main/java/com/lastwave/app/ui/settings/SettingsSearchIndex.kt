@@ -1802,22 +1802,6 @@ object SettingsSearchIndex {
             )
             add(
                 SettingsEntry(
-                    id = "about.more_apps",
-                    title = "More Apps from Clash Projects",
-                    subtitle = "Join @MaterialYouApp on Telegram to discover other applications",
-                    keywords = listOf(
-                        "more apps", "material you app", "other apps", "clash projects", "developer"
-                    ),
-                    icon = Icons.Rounded.AutoAwesome,
-                    iconContainer = { MaterialTheme.colorScheme.primaryContainer },
-                    iconTint = { MaterialTheme.colorScheme.onPrimaryContainer },
-                    parentTab = SettingsTab.ABOUT,
-                    section = "About & Community",
-                    type = EntryType.ACTION,
-                )
-            )
-            add(
-                SettingsEntry(
                     id = "about.diagnostics",
                     title = "Export Diagnostics & Logs",
                     subtitle = "Export diagnostic report, crash logs, and hardware device info",
@@ -1848,57 +1832,6 @@ object SettingsSearchIndex {
                     parentTab = SettingsTab.ABOUT,
                     section = "About & Community",
                     type = EntryType.TOGGLE,
-                )
-            )
-            add(
-                SettingsEntry(
-                    id = "about.check_updates",
-                    title = "Check for Updates",
-                    subtitle = "Check GitHub releases for the latest version and changelog",
-                    keywords = listOf(
-                        "update", "check updates", "new version", "github releases", "changelog",
-                        "download update", "latest release", "upgrade"
-                    ),
-                    icon = Icons.Rounded.CloudDownload,
-                    iconContainer = { MaterialTheme.colorScheme.primaryContainer },
-                    iconTint = { MaterialTheme.colorScheme.onPrimaryContainer },
-                    parentTab = SettingsTab.ABOUT,
-                    section = "About & Community",
-                    type = EntryType.ACTION,
-                )
-            )
-            add(
-                SettingsEntry(
-                    id = "about.source_code",
-                    title = "Open Source Code",
-                    subtitle = "View repository at github.com/AstrionStudio-Dev/Bloodys",
-                    keywords = listOf(
-                        "source code", "github", "open source", "repository", "gpl", "license",
-                        "contribute", "git"
-                    ),
-                    icon = Icons.Rounded.Code,
-                    iconContainer = { MaterialTheme.colorScheme.secondaryContainer },
-                    iconTint = { MaterialTheme.colorScheme.onSecondaryContainer },
-                    parentTab = SettingsTab.ABOUT,
-                    section = "About & Community",
-                    type = EntryType.ACTION,
-                )
-            )
-            add(
-                SettingsEntry(
-                    id = "about.desktop_app",
-                    title = "Download Desktop App",
-                    subtitle = "View repository at github.com/AstrionStudio-Dev/Bloodys",
-                    keywords = listOf(
-                        "desktop", "pc", "windows", "mac", "linux", "electron", "github", "bloodys world",
-                        "download"
-                    ),
-                    icon = Icons.Rounded.Download,
-                    iconContainer = { MaterialTheme.colorScheme.secondaryContainer },
-                    iconTint = { MaterialTheme.colorScheme.onSecondaryContainer },
-                    parentTab = SettingsTab.ABOUT,
-                    section = "About & Community",
-                    type = EntryType.ACTION,
                 )
             )
         }

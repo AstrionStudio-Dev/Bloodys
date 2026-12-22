@@ -100,7 +100,7 @@
     <string name="settings_section_app_icon">App pictogram</string>
     <string name="settings_app_icon_sub">Kies je startscherm &amp; in-app logo</string>
     <string name="app_icon_default">Standaard</string>
-    <string name="app_icon_default_sub">Official Bloody\'s World 3D Blue</string>
+    <string name="app_icon_default_sub">Official Bloody\'s World Crimson</string>
     <string name="app_icon_desktop">Startscherm</string>
     <string name="app_icon_desktop_sub">Bloody\'s World Desktop Speler editie</string>
     <string name="app_icon_white">Puur Wit</string>
@@ -281,7 +281,7 @@
     <string name="settings_check_updates">Controleren op updates</string>
     <string name="settings_source_code">Bron code</string>
     <string name="settings_desktop_app">Download Desktop App</string>
-    <string name="about_made_by">Gemaakt door het Bloody\'s World Team</string>
+    <string name="about_made_by">Made by Bloody.exe</string>
     <!-- Common dialog buttons -->
     <string name="common_cancel">annuleren</string>
     <string name="common_done">Voltooid</string>

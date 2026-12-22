@@ -100,7 +100,7 @@
     <string name="settings_section_app_icon">Ícone do App</string>
     <string name="settings_app_icon_sub">Escolha seu logo da tela inicial &amp; dentro do aplicativo</string>
     <string name="app_icon_default">Padrão</string>
-    <string name="app_icon_default_sub">Official Bloody\'s World 3D Blue</string>
+    <string name="app_icon_default_sub">Official Bloody\'s World Crimson</string>
     <string name="app_icon_desktop">Computadores</string>
     <string name="app_icon_desktop_sub">Edição da Bloody\'s World Desktop Player</string>
     <string name="app_icon_white">Branco puro</string>
@@ -281,7 +281,7 @@
     <string name="settings_check_updates">Procurar por atualizações</string>
     <string name="settings_source_code">Código fonte</string>
     <string name="settings_desktop_app">Baixar aplicativo no computador</string>
-    <string name="about_made_by">Feito pela Equipe Bloody\'s World</string>
+    <string name="about_made_by">Made by Bloody.exe</string>
     <!-- Common dialog buttons -->
     <string name="common_cancel">cancelar</string>
     <string name="common_done">Concluído</string>

@@ -5,7 +5,7 @@
     <string name="support_headline">Dukung pengembangan Bloody\'s World!</string>
     <string name="support_body">Bloody\'s World tetap gratis selamanya. Bintang atau donasi sekecil apa pun membantu musik terus mengalir. Terima kasih sudah hadir di sini.</string>
     <string name="support_donate">Donasi</string>
-    <string name="support_star">Beri bintang repo</string>
+    <string name="support_star">Discord Support</string>
     <string name="support_opt_out">Jangan tampilkan lagi</string>
     <string name="support_close">Tutup kartu dukungan</string>
     <plurals name="support_close_countdown">

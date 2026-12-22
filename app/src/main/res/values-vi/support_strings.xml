@@ -5,7 +5,7 @@
     <string name="support_headline">Ủng hộ quá trình phát triển Bloody\'s World!</string>
     <string name="support_body">Bloody\'s World sẽ luôn miễn phí mãi mãi. Một ngôi sao hoặc bất kỳ khoản đóng góp nào đều giúp âm nhạc tiếp tục lan tỏa. Cảm ơn bạn đã đồng hành.</string>
     <string name="support_donate">Ủng hộ</string>
-    <string name="support_star">Tặng sao kho mã nguồn</string>
+    <string name="support_star">Discord Support</string>
     <string name="support_opt_out">Không hiển thị lại</string>
     <string name="support_close">Đóng thẻ ủng hộ</string>
     <plurals name="support_close_countdown">

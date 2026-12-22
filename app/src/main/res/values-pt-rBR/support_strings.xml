@@ -5,7 +5,7 @@
     <string name="support_headline">Apoie o desenvolvimento da Bloody\'s World!</string>
     <string name="support_body">A Bloody\'s World permanece livre para sempre. Uma estrela ou qualquer doação ajuda a manter a música fluída. Obrigado por estar aqui.</string>
     <string name="support_donate">Doar</string>
-    <string name="support_star">Favoritar o repositório</string>
+    <string name="support_star">Discord Support</string>
     <string name="support_opt_out">Não mostrar novamente</string>
     <string name="support_close">Fechar cartão de suporte</string>
     <plurals name="support_close_countdown">

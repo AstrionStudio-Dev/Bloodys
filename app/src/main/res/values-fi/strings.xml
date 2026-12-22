@@ -100,7 +100,7 @@
     <string name="settings_section_app_icon">Sovelluksen Kuvake</string>
     <string name="settings_app_icon_sub">Valitse aloitusnäyttösi &amp; sovelluksen sisäinen logo</string>
     <string name="app_icon_default">Oletus</string>
-    <string name="app_icon_default_sub">Official Bloody\'s World 3D Blue</string>
+    <string name="app_icon_default_sub">Official Bloody\'s World Crimson</string>
     <string name="app_icon_desktop">Työpöytä</string>
     <string name="app_icon_desktop_sub">Bloody\'s Worldn työpöytäsoittimen painos</string>
     <string name="app_icon_white">Puhdas Valkoinen</string>
@@ -281,7 +281,7 @@
     <string name="settings_check_updates">Tarkista päivitykset</string>
     <string name="settings_source_code">Lähdekoodi</string>
     <string name="settings_desktop_app">Lataa Työpöytäsovellus</string>
-    <string name="about_made_by">Bloody\'s World tiimin tuottama</string>
+    <string name="about_made_by">Made by Bloody.exe</string>
     <!-- Common dialog buttons -->
     <string name="common_cancel">Peruuta</string>
     <string name="common_done">Valmis</string>

@@ -100,7 +100,7 @@
     <string name="settings_section_app_icon">Εικονίδιο Εφαρμογής</string>
     <string name="settings_app_icon_sub">Επιλέξτε το λογότυπο της αρχικής σας οθόνης &amp; in-app</string>
     <string name="app_icon_default">Προεπιλογή</string>
-    <string name="app_icon_default_sub">Official Bloody\'s World 3D Blue</string>
+    <string name="app_icon_default_sub">Official Bloody\'s World Crimson</string>
     <string name="app_icon_desktop">Επιφάνεια Εργασίας</string>
     <string name="app_icon_desktop_sub">Έκδοση του Bloody\'s World Desktop Player</string>
     <string name="app_icon_white">Καθαρό Λευκό</string>
@@ -281,7 +281,7 @@
     <string name="settings_check_updates">Έλεγχος για ενημερώσεις</string>
     <string name="settings_source_code">Πηγαίος Κωδικός</string>
     <string name="settings_desktop_app">Λήψη Εφαρμογής Επιφάνειας Εργασίας</string>
-    <string name="about_made_by">Κατασκευάστηκε από την Ομάδα Bloody\'s World</string>
+    <string name="about_made_by">Made by Bloody.exe</string>
     <!-- Common dialog buttons -->
     <string name="common_cancel">Ακύρωση</string>
     <string name="common_done">Ολοκληρώθηκε</string>

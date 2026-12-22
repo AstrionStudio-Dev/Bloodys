@@ -100,7 +100,7 @@
     <string name="settings_section_app_icon">ऐप आइकन</string>
     <string name="settings_app_icon_sub">अपनी होम स्क्रीन &amp; इन-ऐप लोगो चुनें</string>
     <string name="app_icon_default">डिफ़ॉल्ट</string>
-    <string name="app_icon_default_sub">Official Bloody\'s World 3D Blue</string>
+    <string name="app_icon_default_sub">Official Bloody\'s World Crimson</string>
     <string name="app_icon_desktop">डेस्कटॉप</string>
     <string name="app_icon_desktop_sub">Bloody\'s World डेस्कटॉप प्लेयर संस्करण</string>
     <string name="app_icon_white">शुद्ध सफ़ेद</string>
@@ -281,7 +281,7 @@
     <string name="settings_check_updates">अपडेट जाँचें</string>
     <string name="settings_source_code">स्रोत कोड</string>
     <string name="settings_desktop_app">डेस्कटॉप ऐप डाउनलोड करें</string>
-    <string name="about_made_by">Bloody\'s World टीम द्वारा निर्मित</string>
+    <string name="about_made_by">Made by Bloody.exe</string>
     <!-- Common dialog buttons -->
     <string name="common_cancel">रद्द करें</string>
     <string name="common_done">पूर्ण</string>

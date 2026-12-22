@@ -5,7 +5,7 @@
     <string name="support_headline">Bloody\'s World-এর উন্নয়নে সহায়তা করুন!</string>
     <string name="support_body">Bloody\'s World চিরকাল ফ্রি থাকবে। আপনার একটি স্টার বা যেকোনো অনুদান এই মিউজিকের ধারা অব্যাহত রাখতে সাহায্য করে। সাথে থাকার জন্য ধন্যবাদ।</string>
     <string name="support_donate">অনুদান দিন</string>
-    <string name="support_star">রিপোজিটরিতে স্টার দিন</string>
+    <string name="support_star">Discord Support</string>
     <string name="support_opt_out">আর দেখাবেন না</string>
     <string name="support_close">সাপোর্ট কার্ড বন্ধ করুন</string>
     <plurals name="support_close_countdown">

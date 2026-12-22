@@ -100,7 +100,7 @@
     <string name="settings_section_app_icon">Icona de l\'aplicació</string>
     <string name="settings_app_icon_sub">Tria el logotip de la pantalla d\'inici i de l\'aplicació</string>
     <string name="app_icon_default">Predeterminada</string>
-    <string name="app_icon_default_sub">Official Bloody\'s World 3D Blue</string>
+    <string name="app_icon_default_sub">Official Bloody\'s World Crimson</string>
     <string name="app_icon_desktop">Escriptori</string>
     <string name="app_icon_desktop_sub">Edició Bloody\'s World Desktop Player</string>
     <string name="app_icon_white">Blanc pur</string>
@@ -281,7 +281,7 @@
     <string name="settings_check_updates">Cerca actualitzacions</string>
     <string name="settings_source_code">Codi font</string>
     <string name="settings_desktop_app">Baixa l\'aplicació d\'escriptori</string>
-    <string name="about_made_by">Creat per l\'equip de Bloody\'s World</string>
+    <string name="about_made_by">Made by Bloody.exe</string>
     <!-- Common dialog buttons -->
     <string name="common_cancel">Cancel·la</string>
     <string name="common_done">Fet</string>

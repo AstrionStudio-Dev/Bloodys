@@ -5,7 +5,7 @@
     <string name="support_headline">Підтримайте розробку LastWav’!</string>
     <string name="support_body">Bloody\'s World залишається безкоштовно вічно. Зірка або будь-яка пожертва допомагає утримувати музичний потік. Дякуємо за те, що вона тут.</string>
     <string name="support_donate">Пожертвувати</string>
-    <string name="support_star">Зірка репозиторія</string>
+    <string name="support_star">Discord Support</string>
     <string name="support_opt_out">Не показувати знову</string>
     <string name="support_close">Закрити картку підтримки</string>
     <plurals name="support_close_countdown">

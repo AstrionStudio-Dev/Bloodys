@@ -100,7 +100,7 @@
     <string name="settings_section_app_icon">앱 아이콘</string>
     <string name="settings_app_icon_sub">홈 화면 &amp; 앱 내 로고 선택</string>
     <string name="app_icon_default">기본</string>
-    <string name="app_icon_default_sub">Official Bloody\'s World 3D Blue</string>
+    <string name="app_icon_default_sub">Official Bloody\'s World Crimson</string>
     <string name="app_icon_desktop">데스크톱</string>
     <string name="app_icon_desktop_sub">Bloody\'s World 데스크톱 플레이어 에디션</string>
     <string name="app_icon_white">퓨어 화이트</string>
@@ -281,7 +281,7 @@
     <string name="settings_check_updates">업데이트 확인</string>
     <string name="settings_source_code">소스 코드</string>
     <string name="settings_desktop_app">데스크톱 앱 다운로드</string>
-    <string name="about_made_by">Bloody\'s World 팀 제작</string>
+    <string name="about_made_by">Made by Bloody.exe</string>
     <!-- Common dialog buttons -->
     <string name="common_cancel">취소</string>
     <string name="common_done">완료</string>

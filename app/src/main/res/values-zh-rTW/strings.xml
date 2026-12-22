@@ -100,7 +100,7 @@
     <string name="settings_section_app_icon">應用程式圖示</string>
     <string name="settings_app_icon_sub">選擇主畫面 &amp; 應用程式內標誌</string>
     <string name="app_icon_default">預設</string>
-    <string name="app_icon_default_sub">Official Bloody\'s World 3D Blue</string>
+    <string name="app_icon_default_sub">Official Bloody\'s World Crimson</string>
     <string name="app_icon_desktop">桌面版</string>
     <string name="app_icon_desktop_sub">Bloody\'s World 桌面播放器版本</string>
     <string name="app_icon_white">純淨白</string>
@@ -281,7 +281,7 @@
     <string name="settings_check_updates">檢查更新</string>
     <string name="settings_source_code">原始碼</string>
     <string name="settings_desktop_app">下載桌面版應用程式</string>
-    <string name="about_made_by">由 Bloody\'s World Team 製作</string>
+    <string name="about_made_by">Made by Bloody.exe</string>
     <!-- Common dialog buttons -->
     <string name="common_cancel">取消</string>
     <string name="common_done">完成</string>

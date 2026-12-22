@@ -5,7 +5,7 @@
     <string name="support_headline">Tue Bloody\'s Worldn kehitystä!</string>
     <string name="support_body">Bloody\'s World pysyy ikuisesti vapaana. Tähti tai mikä tahansa lahjoitus auttaa pitämään musiikin virtauksessa. Kiitos tästä.</string>
     <string name="support_donate">Lahjoita</string>
-    <string name="support_star">Täytä repo</string>
+    <string name="support_star">Discord Support</string>
     <string name="support_opt_out">Älä näytä uudelleen</string>
     <string name="support_close">Sulje tukikortti</string>
     <plurals name="support_close_countdown">

@@ -100,7 +100,7 @@
     <string name="settings_section_app_icon">Biểu tượng ứng dụng</string>
     <string name="settings_app_icon_sub">Chọn logo trên màn hình chính &amp; trong ứng dụng</string>
     <string name="app_icon_default">Mặc định</string>
-    <string name="app_icon_default_sub">Official Bloody\'s World 3D Blue</string>
+    <string name="app_icon_default_sub">Official Bloody\'s World Crimson</string>
     <string name="app_icon_desktop">Máy tính</string>
     <string name="app_icon_desktop_sub">Phiên bản Bloody\'s World Desktop Player</string>
     <string name="app_icon_white">Trắng tinh</string>
@@ -281,7 +281,7 @@
     <string name="settings_check_updates">Kiểm tra cập nhật</string>
     <string name="settings_source_code">Mã nguồn</string>
     <string name="settings_desktop_app">Tải ứng dụng Desktop</string>
-    <string name="about_made_by">Được tạo bởi Bloody\'s World Team</string>
+    <string name="about_made_by">Made by Bloody.exe</string>
     <!-- Common dialog buttons -->
     <string name="common_cancel">Hủy</string>
     <string name="common_done">Xong</string>

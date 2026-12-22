@@ -58,8 +58,8 @@ import androidx.compose.material.icons.rounded.ContentCopy
 import androidx.compose.material.icons.rounded.ExpandLess
 import androidx.compose.material.icons.rounded.ExpandMore
 import androidx.compose.material.icons.rounded.FavoriteBorder
+import androidx.compose.material.icons.rounded.Group
 import androidx.compose.material.icons.rounded.Payments
-import androidx.compose.material.icons.rounded.StarOutline
 import androidx.compose.material3.Button
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
@@ -199,8 +199,8 @@ internal fun SupportCard(
                             Spacer(Modifier.width(8.dp))
                             Text(stringResource(R.string.support_donate))
                         }
-                        FilledTonalButton(onClick = { onAction(SupportPromptAction.STAR); openLink(SupportLinks.GITHUB_REPO_URL) }, modifier = Modifier.weight(1f).heightIn(min = 48.dp).expressivePressScale(starInteraction), interactionSource = starInteraction, contentPadding = PaddingValues(horizontal = 12.dp, vertical = 12.dp)) {
-                            Icon(Icons.Rounded.StarOutline, null, Modifier.size(18.dp))
+                        FilledTonalButton(onClick = { onAction(SupportPromptAction.STAR); openLink(SupportLinks.DISCORD_SERVER_URL) }, modifier = Modifier.weight(1f).heightIn(min = 48.dp).expressivePressScale(starInteraction), interactionSource = starInteraction, contentPadding = PaddingValues(horizontal = 12.dp, vertical = 12.dp)) {
+                            Icon(Icons.Rounded.Group, null, Modifier.size(18.dp))
                             Spacer(Modifier.width(8.dp))
                             Text(stringResource(R.string.support_star))
                         }

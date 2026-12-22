@@ -5,6 +5,6 @@
          never flashes a mismatched color. -->
     <color name="splash_background">#FF100F0F</color>
 
-    <!-- Bloody's World app icon: deep navy blue backdrop behind the 3D ribbon logo. -->
-    <color name="ic_launcher_background">#FF0B1C47</color>
+    <!-- Bloody's World app icon: deep crimson-black backdrop behind the crimson headphones logo. -->
+    <color name="ic_launcher_background">#FF1A0005</color>
 </resources>

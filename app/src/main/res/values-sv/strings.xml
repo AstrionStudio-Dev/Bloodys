@@ -100,7 +100,7 @@
     <string name="settings_section_app_icon">App ikon</string>
     <string name="settings_app_icon_sub">Välj din hemskärm &amp; i-app-logotyp</string>
     <string name="app_icon_default">Standard</string>
-    <string name="app_icon_default_sub">Official Bloody\'s World 3D Blue</string>
+    <string name="app_icon_default_sub">Official Bloody\'s World Crimson</string>
     <string name="app_icon_desktop">Skrivbord</string>
     <string name="app_icon_desktop_sub">Bloody\'s World Desktop Player edition</string>
     <string name="app_icon_white">Ren vit</string>
@@ -281,7 +281,7 @@
     <string name="settings_check_updates">Sök efter uppdateringar</string>
     <string name="settings_source_code">Källkod</string>
     <string name="settings_desktop_app">Ladda ner skrivbordsappen</string>
-    <string name="about_made_by">Tillverkad av Bloody\'s World Team</string>
+    <string name="about_made_by">Made by Bloody.exe</string>
     <!-- Common dialog buttons -->
     <string name="common_cancel">Avbryt</string>
     <string name="common_done">Klar</string>

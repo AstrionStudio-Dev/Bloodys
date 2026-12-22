@@ -332,7 +332,7 @@ private fun openTelegramSupport(context: android.content.Context) {
 }
 
 private fun openDiscordSupport(context: android.content.Context) {
-    val discordIntent = android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse("https://discord.gg/DmyM2p2fMe")).apply {
+    val discordIntent = android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse("https://discord.gg/wVN3VSkwSY")).apply {
         addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)
     }
     val success = runCatching { context.startActivity(discordIntent); true }.getOrDefault(false)

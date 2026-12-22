@@ -100,7 +100,7 @@
     <string name="settings_section_app_icon">Іконка застосунку</string>
     <string name="settings_app_icon_sub">Виберіть логотип &amp; у додатку</string>
     <string name="app_icon_default">Типово</string>
-    <string name="app_icon_default_sub">Official Bloody\'s World 3D Blue</string>
+    <string name="app_icon_default_sub">Official Bloody\'s World Crimson</string>
     <string name="app_icon_desktop">Стільниця</string>
     <string name="app_icon_desktop_sub">Видання програвача Bloody\'s World</string>
     <string name="app_icon_white">Чистий білий</string>
@@ -281,7 +281,7 @@
     <string name="settings_check_updates">Перевірити наявність оновлень</string>
     <string name="settings_source_code">Початковий код</string>
     <string name="settings_desktop_app">Завантажити застосунок для робочого столу</string>
-    <string name="about_made_by">Зроблено командою Bloody\'s World</string>
+    <string name="about_made_by">Made by Bloody.exe</string>
     <!-- Common dialog buttons -->
     <string name="common_cancel">Скасувати</string>
     <string name="common_done">Виконано</string>

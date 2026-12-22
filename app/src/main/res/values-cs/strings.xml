@@ -100,7 +100,7 @@
     <string name="settings_section_app_icon">Ikona aplikace</string>
     <string name="settings_app_icon_sub">Vyberte si domovskou obrazovku &amp; v aplikaci logo</string>
     <string name="app_icon_default">Výchozí</string>
-    <string name="app_icon_default_sub">Official Bloody\'s World 3D Blue</string>
+    <string name="app_icon_default_sub">Official Bloody\'s World Crimson</string>
     <string name="app_icon_desktop">Stolní počítače</string>
     <string name="app_icon_desktop_sub">Editace přehrávače Bloody\'s World</string>
     <string name="app_icon_white">Čistě bílá</string>
@@ -281,7 +281,7 @@
     <string name="settings_check_updates">Zkontrolovat aktualizace</string>
     <string name="settings_source_code">Zdrojový kód</string>
     <string name="settings_desktop_app">Stáhnout desktopovou aplikaci</string>
-    <string name="about_made_by">Vyrobeno týmem Bloody\'s World</string>
+    <string name="about_made_by">Made by Bloody.exe</string>
     <!-- Common dialog buttons -->
     <string name="common_cancel">Zrušit</string>
     <string name="common_done">Hotovo</string>

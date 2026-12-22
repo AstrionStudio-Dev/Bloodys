@@ -100,7 +100,7 @@
     <string name="settings_section_app_icon">סמל האפליקציה</string>
     <string name="settings_app_icon_sub">בחירת סמל מסך הבית והלוגו באפליקציה</string>
     <string name="app_icon_default">ברירת מחדל</string>
-    <string name="app_icon_default_sub">Official Bloody\'s World 3D Blue</string>
+    <string name="app_icon_default_sub">Official Bloody\'s World Crimson</string>
     <string name="app_icon_desktop">שולחן עבודה</string>
     <string name="app_icon_desktop_sub">מהדורת נגן שולחן העבודה של Bloody\'s World</string>
     <string name="app_icon_white">לבן טהור</string>
@@ -281,7 +281,7 @@
     <string name="settings_check_updates">בדיקת עדכונים</string>
     <string name="settings_source_code">קוד מקור</string>
     <string name="settings_desktop_app">הורדת אפליקציית שולחן העבודה</string>
-    <string name="about_made_by">נוצר על ידי צוות Bloody\'s World</string>
+    <string name="about_made_by">Made by Bloody.exe</string>
     <!-- Common dialog buttons -->
     <string name="common_cancel">ביטול</string>
     <string name="common_done">סיום</string>

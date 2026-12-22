@@ -5,7 +5,7 @@
     <string name="support_headline">Sprijină dezvoltarea Bloody\'s World!</string>
     <string name="support_body">Bloody\'s World rămâne gratuit pentru totdeauna. O stea sau orice donație ajută la menținerea fluxului de muzică. Mulțumim că ești aici.</string>
     <string name="support_donate">Donează</string>
-    <string name="support_star">Marchează repo-ul</string>
+    <string name="support_star">Discord Support</string>
     <string name="support_opt_out">Nu afişa din nou</string>
     <string name="support_close">Închideți cardul de asistență</string>
     <plurals name="support_close_countdown">

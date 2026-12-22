@@ -5,7 +5,7 @@
     <string name="support_headline">Támogassa az Bloody\'s World fejlesztését!</string>
     <string name="support_body">Az Bloody\'s World örökre ingyenes marad. Egy csillag vagy bármilyen adomány segít fenntartani a zene áramlását. Köszönöm, hogy itt vagy.</string>
     <string name="support_donate">Adományozni</string>
-    <string name="support_star">Csillagozza meg a repót</string>
+    <string name="support_star">Discord Support</string>
     <string name="support_opt_out">Ne mutasd újra</string>
     <string name="support_close">Zárja be a támogatási kártyát</string>
     <plurals name="support_close_countdown">

@@ -100,7 +100,7 @@
     <string name="settings_section_app_icon">Uygulama Simgesi</string>
     <string name="settings_app_icon_sub">Ana ekran ve uygulama içi logonuzu seçin</string>
     <string name="app_icon_default">Varsayılan</string>
-    <string name="app_icon_default_sub">Official Bloody\'s World 3D Blue</string>
+    <string name="app_icon_default_sub">Official Bloody\'s World Crimson</string>
     <string name="app_icon_desktop">Masaüstü</string>
     <string name="app_icon_desktop_sub">Bloody\'s World Masaüstü Oynatıcı sürümü</string>
     <string name="app_icon_white">Saf Beyaz</string>
@@ -281,7 +281,7 @@
     <string name="settings_check_updates">Güncellemeleri Denetle</string>
     <string name="settings_source_code">Kaynak Kodu</string>
     <string name="settings_desktop_app">Masaüstü Uygulamasını İndir</string>
-    <string name="about_made_by">Bloody\'s World Ekibi tarafından geliştirildi</string>
+    <string name="about_made_by">Made by Bloody.exe</string>
     <!-- Common dialog buttons -->
     <string name="common_cancel">Vazgeç</string>
     <string name="common_done">Bitti</string>

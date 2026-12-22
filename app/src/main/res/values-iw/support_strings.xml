@@ -5,7 +5,7 @@
     <string name="support_headline">תמכו בפיתוח של Bloody\'s World!</string>
     <string name="support_body">Bloody\'s World נשאר בחינם לנצח. כוכב או כל תרומה עוזרים לשמור על המוזיקה זורמת. תודה שהיית כאן.</string>
     <string name="support_donate">לתרום</string>
-    <string name="support_star">כוכב את הריפו</string>
+    <string name="support_star">Discord Support</string>
     <string name="support_opt_out">אל תראה שוב</string>
     <string name="support_close">סגור את כרטיס התמיכה</string>
     <plurals name="support_close_countdown">

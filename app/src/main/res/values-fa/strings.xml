@@ -100,7 +100,7 @@
     <string name="settings_section_app_icon">آیکون برنامه</string>
     <string name="settings_app_icon_sub">لوگوی صفحه اصلی &amp; درون‌برنامه‌ای خود را انتخاب کنید</string>
     <string name="app_icon_default">پیش‌فرض</string>
-    <string name="app_icon_default_sub">Official Bloody\'s World 3D Blue</string>
+    <string name="app_icon_default_sub">Official Bloody\'s World Crimson</string>
     <string name="app_icon_desktop">دسکتاپ</string>
     <string name="app_icon_desktop_sub">نسخه پخش‌کننده دسکتاپ Bloody\'s World</string>
     <string name="app_icon_white">سفید خالص</string>
@@ -281,7 +281,7 @@
     <string name="settings_check_updates">بررسی به‌روزرسانی‌ها</string>
     <string name="settings_source_code">کد منبع</string>
     <string name="settings_desktop_app">دانلود برنامه دسکتاپ</string>
-    <string name="about_made_by">ساخته‌شده توسط تیم Bloody\'s World</string>
+    <string name="about_made_by">Made by Bloody.exe</string>
     <!-- Common dialog buttons -->
     <string name="common_cancel">لغو</string>
     <string name="common_done">انجام شد</string>

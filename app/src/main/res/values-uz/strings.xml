@@ -100,7 +100,7 @@
     <string name="settings_section_app_icon">Ilova belgisi</string>
     <string name="settings_app_icon_sub">Bosh ekran &amp; ilova ichidagi logotipni tanlang</string>
     <string name="app_icon_default">Standart</string>
-    <string name="app_icon_default_sub">Official Bloody\'s World 3D Blue</string>
+    <string name="app_icon_default_sub">Official Bloody\'s World Crimson</string>
     <string name="app_icon_desktop">Ish stoli</string>
     <string name="app_icon_desktop_sub">Bloody\'s World Ish stoli pleyeri talqini</string>
     <string name="app_icon_white">Sof oq</string>
@@ -281,7 +281,7 @@
     <string name="settings_check_updates">Yangilanishlarni tekshirish</string>
     <string name="settings_source_code">Manba kodi</string>
     <string name="settings_desktop_app">Kompyuter ilovasini yuklab olish</string>
-    <string name="about_made_by">Bloody\'s World jamoasi tomonidan yaratilgan</string>
+    <string name="about_made_by">Made by Bloody.exe</string>
     <!-- Common dialog buttons -->
     <string name="common_cancel">Bekor qilish</string>
     <string name="common_done">Tayyor</string>

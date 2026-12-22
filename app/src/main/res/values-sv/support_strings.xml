@@ -5,7 +5,7 @@
     <string name="support_headline">Stöd Bloody\'s Worlds utveckling!</string>
     <string name="support_body">Bloody\'s World förblir gratis för evigt. En stjärna eller någon donation hjälper till att hålla musiken flytande. Tack för att du är här.</string>
     <string name="support_donate">Donera</string>
-    <string name="support_star">Stjärna repo</string>
+    <string name="support_star">Discord Support</string>
     <string name="support_opt_out">Visa inte igen</string>
     <string name="support_close">Stäng supportkort</string>
     <plurals name="support_close_countdown">

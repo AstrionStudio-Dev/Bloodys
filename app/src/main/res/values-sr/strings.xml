@@ -100,7 +100,7 @@
     <string name="settings_section_app_icon">Иконица апликације</string>
     <string name="settings_app_icon_sub">Изаберите логотип за почетни екран &amp; приказ у апликацији</string>
     <string name="app_icon_default">Подразумевана</string>
-    <string name="app_icon_default_sub">Official Bloody\'s World 3D Blue</string>
+    <string name="app_icon_default_sub">Official Bloody\'s World Crimson</string>
     <string name="app_icon_desktop">Десктоп</string>
     <string name="app_icon_desktop_sub">Bloody\'s World Desktop Player издање</string>
     <string name="app_icon_white">Чисто бела</string>
@@ -281,7 +281,7 @@
     <string name="settings_check_updates">Провери ажурирања</string>
     <string name="settings_source_code">Изворни код</string>
     <string name="settings_desktop_app">Преузми десктоп апликацију</string>
-    <string name="about_made_by">Направио Bloody\'s World тим</string>
+    <string name="about_made_by">Made by Bloody.exe</string>
     <!-- Common dialog buttons -->
     <string name="common_cancel">Откажи</string>
     <string name="common_done">Готово</string>

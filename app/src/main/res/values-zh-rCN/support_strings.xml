@@ -5,7 +5,7 @@
     <string name="support_headline">支持 Bloody\'s World 的开发！</string>
     <string name="support_body">Bloody\'s World 将永久免费。给项目点个星标或捐助任何金额，都能帮助我们继续做下去。谢谢你的支持。</string>
     <string name="support_donate">捐助</string>
-    <string name="support_star">给仓库点星标</string>
+    <string name="support_star">Discord Support</string>
     <string name="support_opt_out">不再显示</string>
     <string name="support_close">关闭支持卡片</string>
     <plurals name="support_close_countdown">

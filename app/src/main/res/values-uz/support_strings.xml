@@ -5,7 +5,7 @@
     <string name="support_headline">Bloody\'s World rivojlanishini qo\'llab-quvvatlang!</string>
     <string name="support_body">Bloody\'s World abadiy bepul qoladi. Yulduz yoki har qanday xayr-ehson musiqa oqimini saqlashga yordam beradi. Bu yerda bo\'lganingiz uchun rahmat.</string>
     <string name="support_donate">Xayriya qiling</string>
-    <string name="support_star">Repoga yulduzcha qo\'ying</string>
+    <string name="support_star">Discord Support</string>
     <string name="support_opt_out">Boshqa ko\'rsatma</string>
     <string name="support_close">Yordam kartasini yoping</string>
     <plurals name="support_close_countdown">

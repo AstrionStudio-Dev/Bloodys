@@ -102,7 +102,7 @@
     <string name="settings_section_app_icon">অ্যাপ আইকন</string>
     <string name="settings_app_icon_sub">আপনার হোম স্ক্রীন এবং ইন-অ্যাপ লোগো বেছে নিন</string>
     <string name="app_icon_default">ডিফল্ট</string>
-    <string name="app_icon_default_sub">Official Bloody\'s World 3D Blue</string>
+    <string name="app_icon_default_sub">Official Bloody\'s World Crimson</string>
     <string name="app_icon_desktop">ডেস্কটপ</string>
     <string name="app_icon_desktop_sub">Bloody\'s World ডেস্কটপ প্লেয়ার সংস্করণ</string>
     <string name="app_icon_white">বিশুদ্ধ সাদা
@@ -286,7 +286,7 @@
     <string name="settings_check_updates">আপডেটের জন্য চেক করুন</string>
     <string name="settings_source_code">সোর্স কোড</string>
     <string name="settings_desktop_app">ডেস্কটপ অ্যাপ ডাউনলোড করুন</string>
-    <string name="about_made_by">Bloody\'s World টিম দ্বারা তৈরি</string>
+    <string name="about_made_by">Made by Bloody.exe</string>
     <!-- Common dialog buttons -->
     <string name="common_cancel">বাতিল</string>
     <string name="common_done">সম্পন্ন</string>
