@@ -355,7 +355,7 @@ class JamPlaybackSync @Inject constructor(
 
             musicPlayer.play(
                 track = playable,
-                sourceLabel = "LastWave Jam",
+                sourceLabel = "Bloody's World Jam",
                 startRadio = false,
                 startPositionMs = positionMs,
                 playWhenReady = isPlaying,

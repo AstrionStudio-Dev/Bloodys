@@ -6,8 +6,8 @@ import com.lastwave.app.data.update.ReleaseAsset
 import org.junit.Test
 
 class TvUpdateAssetTest {
-    private val phone = ReleaseAsset("LastWave-v5.3.1-universal.apk", "https://example.com/phone")
-    private val tv = ReleaseAsset("LastWave-tv-v5.3.1.apk", "https://example.com/tv")
+    private val phone = ReleaseAsset("BloodysWorld-v5.3.1-universal.apk", "https://example.com/phone")
+    private val tv = ReleaseAsset("BloodysWorld-tv-v5.3.1.apk", "https://example.com/tv")
 
     @Test fun tvSelectsOnlyTvAsset() {
         assertThat(AppUpdateManager.selectBestAsset(listOf(phone, tv), false, 34, isTv = true)).isEqualTo(tv)
@@ -23,12 +23,12 @@ class TvUpdateAssetTest {
     }
 
     @Test fun releaseMatrixTvNameIsRecognized() {
-        val alternate = tv.copy(name = "LastWave-v5.3.1-tv.apk")
+        val alternate = tv.copy(name = "BloodysWorld-v5.3.1-tv.apk")
         assertThat(AppUpdateManager.selectBestAsset(listOf(phone, alternate), false, 34, isTv = true)).isEqualTo(alternate)
     }
 
     @Test fun blankUrlsAndNonApksAreIgnoredForTv() {
-        val invalid = listOf(tv.copy(downloadUrl = ""), tv.copy(name = "LastWave-tv-SHA256SUMS.txt"))
+        val invalid = listOf(tv.copy(downloadUrl = ""), tv.copy(name = "BloodysWorld-tv-SHA256SUMS.txt"))
         assertThat(AppUpdateManager.selectBestAsset(invalid, false, 34, isTv = true)).isNull()
     }
 }

@@ -87,10 +87,10 @@ object DiscordPresence {
      * Repo the card's buttons open — this Android project, so "Get LastWave"
      * lands on the native build.
      */
-    const val PROJECT_URL = "https://github.com/Clash-Projects/LastWave-Native"
+    const val PROJECT_URL = "https://github.com/AstrionStudio-Dev/Bloodys"
     const val RELEASES_URL = "$PROJECT_URL/releases"
-    const val DEFAULT_BUTTON_1 = "Listen On LastWave"
-    const val DEFAULT_BUTTON_2 = "Get LastWave"
+    const val DEFAULT_BUTTON_1 = "Listen On Bloody's World"
+    const val DEFAULT_BUTTON_2 = "Get Bloody's World"
 
     /** Discord truncates nothing for us: over-long fields are dropped. */
     const val MAX_FIELD = 120
@@ -120,7 +120,7 @@ object DiscordPresence {
      * upload is required.
      */
     const val DISCORD_LOGO_URL =
-        "https://raw.githubusercontent.com/Clash-Projects/LastWave-Native/main/assets/lastwave_logo.png"
+        "https://raw.githubusercontent.com/AstrionStudio-Dev/Bloodys/main/assets/bloodys_world_logo.png"
 
     /** 2 = "Listening to". */
     const val TYPE_LISTENING = 2
@@ -149,7 +149,7 @@ object DiscordPresence {
      */
     fun activityName(title: String): String {
         val trimmed = title.trim()
-        return if (trimmed.isEmpty()) "LastWave" else "LastWave \u00B7 " + clip(trimmed)
+        return if (trimmed.isEmpty()) "Bloody's World" else "Bloody's World \u00B7 " + clip(trimmed)
     }
 
     /**
@@ -162,7 +162,7 @@ object DiscordPresence {
      * visible on both platforms, so the audio format never depends on hovering.
      */
     fun stateLine(artist: String, album: String?, quality: String): String {
-        val head = artist.trim().ifEmpty { album?.trim()?.takeIf { it.isNotEmpty() } ?: "LastWave" }
+        val head = artist.trim().ifEmpty { album?.trim()?.takeIf { it.isNotEmpty() } ?: "Bloody's World" }
         return clip(if (quality.isEmpty()) head else "$head \u00B7 $quality", MAX_STATE)
     }
 
@@ -318,10 +318,10 @@ object DiscordPresence {
         // audio-format line in the brand badge's tooltip.
         val smallText = clip(
             when {
-                !playing && quality.isEmpty() -> "LastWave \u00B7 Paused"
-                !playing -> "LastWave \u00B7 Paused \u00B7 $quality"
-                quality.isEmpty() -> "LastWave"
-                else -> "LastWave \u00B7 $quality"
+                !playing && quality.isEmpty() -> "Bloody's World \u00B7 Paused"
+                !playing -> "Bloody's World \u00B7 Paused \u00B7 $quality"
+                quality.isEmpty() -> "Bloody's World"
+                else -> "Bloody's World \u00B7 $quality"
             },
         )
 

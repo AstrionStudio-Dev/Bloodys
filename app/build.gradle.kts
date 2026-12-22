@@ -537,7 +537,7 @@ dependencies {
     // Pinned to the same 1.9.0 line as exoplayer/hls to match 16 KB FFmpeg.
     implementation("androidx.media3:media3-exoplayer-dash:1.9.0")
     // MediaBrowserServiceCompat/MediaSessionCompat bridge used by Android
-    // Auto to browse the LastWave library and control the same player.
+    // Auto to browse the Bloody's World library and control the same player.
     implementation("androidx.media:media:1.7.0")
 
     // GPLv3 Media3-matched 16 KB-aligned FFmpeg software decoder (distribution must comply).

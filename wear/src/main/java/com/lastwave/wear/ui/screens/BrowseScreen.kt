@@ -60,7 +60,7 @@ fun HomeScreen(
     sentryEnabled: Boolean = com.lastwave.wear.WearApp.instance.isSentryEnabled,
     onToggleSentry: (Boolean) -> Unit = { com.lastwave.wear.WearApp.instance.setSentryEnabled(it) },
 ) {
-    WatchList("LastWave") { spec ->
+    WatchList("Bloody's World") { spec ->
         if (!connected && !outputOnWatch) {
             item { WatchAction("Phone not connected", "Retry connection", spec, onRetry) }
         }
@@ -120,7 +120,7 @@ fun BrowseScreen(
         when {
             playlists.isEmpty() && isSyncing -> item { WatchMessage("Loading playlists from phone...") }
             playlists.isEmpty() && syncError == null -> item {
-                WatchMessage("No playlists synced yet. Choose playlists in LastWave phone settings > Wear OS")
+                WatchMessage("No playlists synced yet. Choose playlists in Bloody's World phone settings > Wear OS")
             }
         }
         items(playlists, key = { it.id }) { playlist ->

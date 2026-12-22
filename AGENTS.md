@@ -1,11 +1,11 @@
-# AGENTS.md — LastWave (Android)
+# AGENTS.md — Bloody's World (Android)
 
 Rules for every agent working in this repo. Read this before touching code.
 For any UI or visual work, also read [DESIGN.md](DESIGN.md).
 
 ## 0. App overview
 
-LastWave is a native Android YouTube Music client written in Kotlin and Jetpack
+Bloody's World is a native Android YouTube Music client written in Kotlin and Jetpack
 Compose (`com.lastwave.app`, version `5.2.1` / code `33`). Alongside YouTube
 Music browsing and streaming, it includes offline downloads, local device audio,
 Spotify imports/Canvas, Last.fm scrobbling and stats, podcasts, Listen Together
@@ -158,7 +158,7 @@ If the user says "don't build", do not run Gradle. Verify by reading the code.
 
 ## 5. Diagnostics
 
-User reports come as `lastwave-diagnostics-*.txt`. Extract with `strings`.
+User reports come as `bloodys-world-diagnostics-*.txt`. Extract with `strings`.
 Native-crash tombstones are decoded by `diagnostics/TombstoneSummary.kt`;
 `LastWaveTraffic`/`LastWaveStream` lines show every network call and its status.
 Find the evidence in the log before writing a fix, and quote it in the summary.

@@ -414,8 +414,8 @@ internal fun MusicPlaybackService.buildNotification(state: MusicPlayerState, art
             // so the play action always reads the actual current state.
             val playPauseLabel = if (state.isPlaying) "Pause" else "Play"
             return builder
-                .setSmallIcon(R.drawable.ic_launcher_logo)
-                .setContentTitle(state.current?.title ?: "LastWave")
+                .setSmallIcon(R.drawable.ic_lastwave_logo_mono)
+                .setContentTitle(state.current?.title ?: "Bloody's World")
                 .setContentText(state.current?.artist ?: "Music player")
                 .setSubText(state.current?.album)
                 .setContentIntent(openAppPendingIntent())
@@ -481,8 +481,8 @@ internal fun MusicPlaybackService.buildNotification(state: MusicPlayerState, art
         }
 
         return builder
-            .setSmallIcon(R.drawable.ic_launcher_logo)
-            .setContentTitle(state.current?.title ?: "LastWave")
+            .setSmallIcon(R.drawable.ic_lastwave_logo_mono)
+            .setContentTitle(state.current?.title ?: "Bloody's World")
             .setContentText(state.current?.artist ?: "Music player")
             .setSubText(state.current?.album)
             .setContentIntent(openAppPendingIntent())
@@ -527,7 +527,7 @@ internal fun MusicPlaybackService.notificationRemoteViews(
         val notificationArt = scaledBitmap(art, if (expanded) 288 else 192)
         if (notificationArt != null) setImageViewBitmap(R.id.notification_artwork, notificationArt)
         else setImageViewResource(R.id.notification_artwork, R.mipmap.ic_launcher)
-        setTextViewText(R.id.notification_title, state.current?.title ?: "LastWave")
+        setTextViewText(R.id.notification_title, state.current?.title ?: "Bloody's World")
         setTextViewText(R.id.notification_artist, state.current?.artist ?: "Music player")
         setTextColor(R.id.notification_title, palette.onSurface)
         setTextColor(R.id.notification_artist, palette.onSurfaceVariant)
@@ -687,7 +687,7 @@ internal fun MusicPlaybackService.createNotificationChannel() {
                 // (DEFAULT without sound/vibration) replaces earlier channels outright.
                 nm.createNotificationChannel(
                     NotificationChannel(CHANNEL_ID, "Music playback", NotificationManager.IMPORTANCE_DEFAULT).apply {
-                        description = "Native LastWave playback controls"
+                        description = "Native Bloody's World playback controls"
                         setShowBadge(false)
                         setSound(null, null)
                         enableVibration(false)

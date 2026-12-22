@@ -837,7 +837,7 @@ internal fun QueuePanel(
         var name by remember {
             mutableStateOf(
                 // These labels say where playback began, not what the queue is.
-                state.sourceLabel.takeUnless { it.isBlank() || it in setOf("LastWave", "Search", "Recent") }
+                state.sourceLabel.takeUnless { it.isBlank() || it in setOf("Bloody's World", "LastWave", "Search", "Recent") }
                     ?: "${state.current?.title.orEmpty()} Mix".trim(),
             )
         }

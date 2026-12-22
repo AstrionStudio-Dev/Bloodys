@@ -4,7 +4,7 @@ import kotlinx.serialization.Serializable
 
 @Serializable
 enum class WrappedSourceId(val displayName: String) {
-    LOCAL("LastWave Local"),
+    LOCAL("Bloody's World Local"),
     LASTFM("Last.fm"),
     LISTENBRAINZ("ListenBrainz"),
     LIBREFM("Libre.fm"),

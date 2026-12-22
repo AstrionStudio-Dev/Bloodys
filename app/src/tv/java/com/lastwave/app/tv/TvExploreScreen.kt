@@ -28,7 +28,7 @@ internal fun TvExploreScreen(onNavigate: (String) -> Unit) {
         "Excluded songs" to Screen.ExcludedSongs.route,
     )
     LazyColumn(Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(16.dp)) {
-        item { TvHeading("Explore LastWave") }
+        item { TvHeading("Explore Bloody's World") }
         items(destinations, key = { it.second }) { (title, route) -> TvButton(title, { onNavigate(route) }) }
     }
 }
