@@ -58,6 +58,11 @@ import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.Image
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.layout.ContentScale
+import com.lastwave.app.ui.theme.LocalIsLastWaveTheme
+import com.lastwave.app.ui.theme.SquircleShape
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -361,26 +366,45 @@ internal fun AppIconSelectorCard(
                                     }
                                     .padding(vertical = 6.dp, horizontal = 4.dp),
                             ) {
+                                val iconFrameShape = SquircleShape(14.dp)
+                                val useNativeSquircle = icon == AppIcon.DEFAULT || icon == AppIcon.DESKTOP
                                 Box(
                                     modifier = Modifier
-                                        .size(52.dp)
-                                        .clip(CircleShape)
-                                        .background(colorResource(icon.backgroundRes))
+                                        .size(56.dp)
+                                        .then(
+                                            if (!useNativeSquircle) {
+                                                Modifier
+                                                    .clip(iconFrameShape)
+                                                    .background(colorResource(icon.backgroundRes))
+                                            } else {
+                                                Modifier
+                                            }
+                                        )
                                         .then(
                                             if (isSelected) {
-                                                Modifier.border(2.5.dp, MaterialTheme.colorScheme.primary, CircleShape)
+                                                Modifier.border(2.5.dp, MaterialTheme.colorScheme.primary, iconFrameShape)
                                             } else {
-                                                Modifier.border(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.4f), CircleShape)
+                                                Modifier.border(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.4f), iconFrameShape)
                                             }
-                                        ),
+                                        )
+                                        .padding(if (useNativeSquircle) 4.dp else 0.dp),
                                     contentAlignment = Alignment.Center,
                                 ) {
-                                    Icon(
-                                        painter = painterResource(icon.logoRes),
-                                        contentDescription = stringResource(icon.titleRes),
-                                        tint = Color.Unspecified,
-                                        modifier = Modifier.size(52.dp),
-                                    )
+                                    if (useNativeSquircle) {
+                                        Image(
+                                            painter = painterResource(icon.logoRes),
+                                            contentDescription = stringResource(icon.titleRes),
+                                            contentScale = ContentScale.Fit,
+                                            modifier = Modifier.fillMaxSize(),
+                                        )
+                                    } else {
+                                        Icon(
+                                            painter = painterResource(icon.logoRes),
+                                            contentDescription = stringResource(icon.titleRes),
+                                            tint = Color.Unspecified,
+                                            modifier = Modifier.size(52.dp),
+                                        )
+                                    }
                                 }
                                 Spacer(Modifier.height(6.dp))
                                 Text(
@@ -477,37 +501,59 @@ internal fun AboutCard(
     val textContext = LocalContext.current
 
     val context = LocalContext.current
+    val isSignatureTheme = LocalIsLastWaveTheme.current
+    val cardBorder = if (isSignatureTheme) {
+        BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.45f))
+    } else {
+        null
+    }
     Card(
         shape = CardOuterShape,
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
+        border = cardBorder,
         modifier = Modifier.fillMaxWidth(),
     ) {
         Column(
-            Modifier.fillMaxWidth().padding(vertical = 28.dp, horizontal = 20.dp),
+            Modifier
+                .fillMaxWidth()
+                .then(
+                    if (isSignatureTheme) {
+                        Modifier.background(
+                            Brush.verticalGradient(
+                                0f to MaterialTheme.colorScheme.surfaceContainerHigh.copy(alpha = 0.65f),
+                                1f to MaterialTheme.colorScheme.surfaceContainer.copy(alpha = 0.25f),
+                            ),
+                        )
+                    } else {
+                        Modifier
+                    }
+                )
+                .padding(vertical = 28.dp, horizontal = 20.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            Box(
-                Modifier
-                    .size(72.dp)
-                    .clip(CircleShape)
-                    // The launcher icon is an <adaptive-icon> XML on API 26+
-                    // (mipmap-anydpi-v26/ic_launcher_round.xml) — Compose's
-                    // painterResource() can only parse plain bitmap/vector
-                    // drawables, not that root element, and throws the
-                    // instant this composable enters composition. Rebuilding
-                    // the same mark from its two real layers (the lime
-                    // background color + the bars vector, both plain
-                    // resources) reproduces it exactly without touching the
-                    // adaptive icon resource at all.
-                    .background(colorResource(appIcon.backgroundRes)),
-                contentAlignment = Alignment.Center,
-            ) {
-                Icon(
+            val useNativeSquircle = appIcon == AppIcon.DEFAULT || appIcon == AppIcon.DESKTOP
+            if (useNativeSquircle) {
+                Image(
                     painter = painterResource(appIcon.logoRes),
                     contentDescription = "Bloody's World",
-                    tint = Color.Unspecified,
-                    modifier = Modifier.size(72.dp),
+                    contentScale = ContentScale.Fit,
+                    modifier = Modifier.size(80.dp),
                 )
+            } else {
+                Box(
+                    Modifier
+                        .size(72.dp)
+                        .clip(SquircleShape(18.dp))
+                        .background(colorResource(appIcon.backgroundRes)),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Icon(
+                        painter = painterResource(appIcon.logoRes),
+                        contentDescription = "Bloody's World",
+                        tint = Color.Unspecified,
+                        modifier = Modifier.size(72.dp),
+                    )
+                }
             }
             Spacer(Modifier.height(14.dp))
             Text("Bloody's World", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)

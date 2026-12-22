@@ -239,11 +239,19 @@ internal fun LaunchBrandHost(
                                 }
                                 alpha = 1f - morphFraction(progress.value)
                             }.drawBehind {
-                                // Match the circle in the system splash during the handoff.
-                                drawCircle(
-                                    iconBackground,
-                                    radius = size.minDimension * 31f / 108f,
-                                )
+                                // Only monochrome icon variants use a squircle backing badge during splash handoff;
+                                // default and desktop icons render the full uncropped squircle artwork directly.
+                                if (appIcon == AppIcon.WHITE || appIcon == AppIcon.BLACK) {
+                                    val badgeSize = size.minDimension * 62f / 108f
+                                    val offset = (size.minDimension - badgeSize) / 2f
+                                    val corner = badgeSize * 0.24f
+                                    drawRoundRect(
+                                        color = iconBackground,
+                                        topLeft = Offset(offset, offset),
+                                        size = Size(badgeSize, badgeSize),
+                                        cornerRadius = androidx.compose.ui.geometry.CornerRadius(corner, corner),
+                                    )
+                                }
                             },
                         )
                         Box(

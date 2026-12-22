@@ -305,7 +305,7 @@ private fun LaunchGate() {
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
             Surface(
                 shape = RoundedCornerShape(28.dp),
-                color = MaterialTheme.colorScheme.primaryContainer,
+                color = androidx.compose.ui.graphics.Color(0xFF2B010B),
                 tonalElevation = 6.dp,
                 shadowElevation = 10.dp,
                 modifier = Modifier.size(88.dp),

@@ -58,6 +58,7 @@ import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
 import androidx.compose.foundation.BorderStroke
+import com.lastwave.app.ui.theme.LocalIsLastWaveTheme
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -425,12 +426,19 @@ internal fun SettingsToggleCard(
         onCheckedChange(value)
     }
 
+    val signatureBorder = if (LocalIsLastWaveTheme.current) {
+        BorderStroke(0.75.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.28f))
+    } else {
+        null
+    }
+
     Card(
         shape = shape,
         colors = CardDefaults.cardColors(
             containerColor = if (isHighlighted) MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.25f) else MaterialTheme.colorScheme.surfaceContainer,
             disabledContainerColor = MaterialTheme.colorScheme.surfaceContainer.copy(alpha = 0.5f),
         ),
+        border = signatureBorder,
         elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
         modifier = Modifier
             .fillMaxWidth()
@@ -521,12 +529,19 @@ internal fun SettingsToggleCard(
         onCheckedChange(value)
     }
 
+    val signatureBorder = if (LocalIsLastWaveTheme.current) {
+        BorderStroke(0.75.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.28f))
+    } else {
+        null
+    }
+
     Card(
         shape = shape,
         colors = CardDefaults.cardColors(
             containerColor = if (isHighlighted) MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.25f) else MaterialTheme.colorScheme.surfaceContainer,
             disabledContainerColor = MaterialTheme.colorScheme.surfaceContainer.copy(alpha = 0.5f),
         ),
+        border = signatureBorder,
         elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
         modifier = Modifier
             .fillMaxWidth()
@@ -621,11 +636,18 @@ internal fun SettingsActionCard(
         }
     } else null
 
+    val signatureBorder = if (LocalIsLastWaveTheme.current) {
+        BorderStroke(0.75.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.28f))
+    } else {
+        null
+    }
+
     Card(
         shape = shape,
         colors = CardDefaults.cardColors(
             containerColor = if (isHighlighted) MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.25f) else MaterialTheme.colorScheme.surfaceContainer
         ),
+        border = signatureBorder,
         elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
         modifier = Modifier
             .fillMaxWidth()

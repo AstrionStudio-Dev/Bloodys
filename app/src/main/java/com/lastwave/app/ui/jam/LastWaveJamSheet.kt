@@ -121,8 +121,8 @@ fun LastWaveJamSheet(
     val context = LocalContext.current
 
     val isDark = com.lastwave.app.ui.theme.LocalIsDarkTheme.current
-    val LimeAccent = if (isDark) Color(0xFFC9FB00) else Color(0xFF2E6B12)
-    val DarkTeal = if (isDark) Color(0xFF012226) else Color.White
+    val LimeAccent = if (isDark) Color(0xFFFF6B7A) else Color(0xFF8F001A)
+    val DarkTeal = if (isDark) Color(0xFF2B010B) else Color(0xFFFFE7EA)
 
     var selectedTabIndex by remember { mutableIntStateOf(0) }
     var chatInputText by remember { mutableStateOf("") }

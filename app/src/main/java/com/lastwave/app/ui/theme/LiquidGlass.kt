@@ -7,6 +7,7 @@ import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.spring
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
@@ -93,6 +94,15 @@ private val HeaderSheenDark = Brush.verticalGradient(
 )
 private val HeaderSheenLight = Brush.verticalGradient(
     0f to Color.White.copy(alpha = 0.16f),
+    0.55f to Color.Transparent,
+)
+private val SignaturePressGlowColors = listOf(Color(0xFFFF6B7A).copy(alpha = 0.24f), Color.Transparent)
+private val SignatureHeaderSheenDark = Brush.verticalGradient(
+    0f to Color(0xFFFF6B7A).copy(alpha = 0.11f),
+    0.55f to Color.Transparent,
+)
+private val SignatureHeaderSheenLight = Brush.verticalGradient(
+    0f to Color(0xFFD4193C).copy(alpha = 0.12f),
     0.55f to Color.Transparent,
 )
 
@@ -548,9 +558,16 @@ fun Modifier.drawInteractiveGlass(
     chromaticAberration: Boolean = false,
     backdropAlpha: Float = 1f,
     shadow: Shadow? = Shadow.Default,
+    signatureTheme: Boolean = false,
 ): Modifier {
     val safeShape = lensSafeGlassShape(shape)
-    val baseScrim = if (isDark) Color.Black else Color.White
+    val baseScrim = when {
+        signatureTheme && isDark -> Color(0xFF2B010B)
+        signatureTheme -> Color(0xFFFFE7EA)
+        isDark -> Color.Black
+        else -> Color.White
+    }
+    val glowColors = if (signatureTheme) SignaturePressGlowColors else PressGlowColors
     return this
         .drawBackdrop(
             backdrop = backdrop,
@@ -602,7 +619,7 @@ fun Modifier.drawInteractiveGlass(
                 if (press > 0f) {
                     drawRect(
                         brush = Brush.radialGradient(
-                            colors = PressGlowColors,
+                            colors = glowColors,
                             center = interaction?.touchPosition ?: Offset(size.width / 2f, size.height / 2f),
                             radius = size.minDimension * 1.2f,
                         ),
@@ -650,13 +667,23 @@ fun Modifier.headerLiquidGlass(
 ): Modifier {
     if (!LocalLiquidGlass.current || !isLiquidGlassBackdropSupported()) return this
     val isDark = LocalIsDarkTheme.current
+    val isSignature = LocalIsLastWaveTheme.current
     val safeShape = remember(shape) { lensSafeGlassShape(shape) }
-    val tintColor = remember(isDark) {
-        (if (isDark) Color.Black else Color.White).copy(
-            alpha = if (isDark) HeaderGlassRecipe.TINT_DARK else HeaderGlassRecipe.TINT_LIGHT,
-        )
+    val tintColor = remember(isDark, isSignature) {
+        when {
+            isSignature && isDark -> Color(0xFF2B010B).copy(alpha = 0.44f)
+            isSignature -> Color(0xFFFFE7EA).copy(alpha = 0.56f)
+            else -> (if (isDark) Color.Black else Color.White).copy(
+                alpha = if (isDark) HeaderGlassRecipe.TINT_DARK else HeaderGlassRecipe.TINT_LIGHT,
+            )
+        }
     }
-    val sheenBrush = if (isDark) HeaderSheenDark else HeaderSheenLight
+    val sheenBrush = when {
+        isSignature && isDark -> SignatureHeaderSheenDark
+        isSignature -> SignatureHeaderSheenLight
+        isDark -> HeaderSheenDark
+        else -> HeaderSheenLight
+    }
     return this.drawBackdrop(
         backdrop = backdrop,
         shape = { safeShape },
@@ -701,7 +728,13 @@ private object HeaderGlassRecipe {
 internal fun navigationRailTint(
     isDark: Boolean,
     alpha: Float = if (isDark) 0.32f else 0.30f,
-): Color = if (isDark) Color(0xFF111319).copy(alpha = alpha) else Color.White.copy(alpha = alpha)
+    signatureTheme: Boolean = false,
+): Color = when {
+    signatureTheme && isDark -> Color(0xFF2B010B).copy(alpha = (alpha + 0.10f).coerceAtMost(0.65f))
+    signatureTheme -> Color(0xFFFFE7EA).copy(alpha = (alpha + 0.10f).coerceAtMost(0.65f))
+    isDark -> Color(0xFF111319).copy(alpha = alpha)
+    else -> Color.White.copy(alpha = alpha)
+}
 
 /**
  * Frosted liquid-glass recipe shared between the floating navigation bar's frosted rail
@@ -753,14 +786,24 @@ fun Modifier.liquidGlass(
     mediaBackdrop: Boolean = false,
 ): Modifier {
     if (!LocalLiquidGlass.current) {
-        return this
+        val base = this
             .clip(shape)
             .background(MaterialTheme.colorScheme.surfaceContainerHighest.copy(alpha = 0.8f))
+        return if (LocalIsLastWaveTheme.current) {
+            base.border(0.75.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.36f), shape)
+        } else {
+            base
+        }
     }
     if (!isLiquidGlassBackdropSupported()) {
-        return this
+        val base = this
             .clip(shape)
             .background(MaterialTheme.colorScheme.surfaceContainerHighest.copy(alpha = 0.8f))
+        return if (LocalIsLastWaveTheme.current) {
+            base.border(0.75.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.36f), shape)
+        } else {
+            base
+        }
     }
     val isDark = forceDark || LocalIsDarkTheme.current
     val interaction = if (interactive) rememberGlassInteraction() else null
@@ -779,6 +822,7 @@ fun Modifier.liquidGlass(
         backdropAlpha = if (mediaBackdrop) 0.18f else 1f,
         // The backdrop library adds its own black shadow even when Material elevation is zero.
         shadow = if (clear) null else Shadow.Default,
+        signatureTheme = LocalIsLastWaveTheme.current,
     )
 }
 
@@ -795,9 +839,14 @@ fun Modifier.liquidGlass(
     forceDark: Boolean = false,
 ): Modifier {
     if (!LocalLiquidGlass.current || !isLiquidGlassBackdropSupported()) {
-        return this
+        val base = this
             .clip(shape)
             .background(MaterialTheme.colorScheme.surfaceContainerHighest.copy(alpha = 0.8f))
+        return if (LocalIsLastWaveTheme.current) {
+            base.border(0.75.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.36f), shape)
+        } else {
+            base
+        }
     }
     val isDark = forceDark || LocalIsDarkTheme.current
     val interaction = if (interactive) rememberGlassInteraction() else null
@@ -811,6 +860,7 @@ fun Modifier.liquidGlass(
         blurScale = blurScale,
         minScrim = minScrim,
         maxScrim = maxScrim,
+        signatureTheme = LocalIsLastWaveTheme.current,
     )
 }
 

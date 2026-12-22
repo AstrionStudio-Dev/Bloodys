@@ -62,6 +62,7 @@ import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import com.lastwave.app.ui.theme.LocalIsDarkTheme
+import com.lastwave.app.ui.theme.LocalIsLastWaveTheme
 import com.lastwave.app.ui.theme.frostedNavigationGlass
 import com.lastwave.app.ui.theme.navigationRailTint
 import io.github.fletchmckee.liquid.LiquidState
@@ -153,7 +154,7 @@ private fun LiquidNavigationBarContent(
     val neutralInk = ink.copy(alpha = 0.92f)
     val pageColor = MaterialTheme.colorScheme.background
     val surfaceColor = MaterialTheme.colorScheme.surface
-    val railTint = navigationRailTint(isDark)
+    val railTint = navigationRailTint(isDark, signatureTheme = LocalIsLastWaveTheme.current)
     val railState = rememberLiquidState()
     val railHeight = if (compact) 60.dp else 64.dp
     val pressedScale = railHeight.value / (railHeight.value - 8f)
@@ -335,7 +336,7 @@ internal fun LiquidNavigationPill(
     Box(
         modifier.railShadow()
             .background(MaterialTheme.colorScheme.surface, CircleShape)
-            .frostedNavigationGlass(liquidState, CircleShape, navigationRailTint(isDark))
+            .frostedNavigationGlass(liquidState, CircleShape, navigationRailTint(isDark, signatureTheme = LocalIsLastWaveTheme.current))
             .clip(CircleShape)
             .clickable(onClick = onClick),
         contentAlignment = Alignment.Center,
