@@ -33,7 +33,7 @@ class ShareIntentTest {
         context = RuntimeEnvironment.getApplication()
         fileExportHelper = FileExportHelper(context)
         sampleBitmap = Bitmap.createBitmap(100, 100, Bitmap.Config.ARGB_8888).apply {
-            eraseColor(0xFFD4193C.toInt())
+            eraseColor(0xFFC9FB00.toInt())
         }
     }
 

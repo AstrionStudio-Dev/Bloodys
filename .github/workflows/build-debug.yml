@@ -35,11 +35,9 @@ jobs:
       - name: Grant Gradle execute permission
         run: chmod +x gradlew
 
-      - name: Run Theme & Palette Unit Tests
+      - name: Run Unit Tests
         run: >-
           ./gradlew :app:testDebugUnitTest
-          --tests "com.lastwave.app.ui.theme.*"
-          --tests "com.lastwave.app.ui.player.lyricsshare.*"
           -Dorg.gradle.jvmargs="${GRADLE_HEAP} -XX:+UseParallelGC -XX:MaxMetaspaceSize=1g"
           -Dkotlin.daemon.jvmargs="${KOTLIN_HEAP} -XX:+UseParallelGC"
           --parallel --build-cache --max-workers="${GRADLE_MAX_WORKERS}" --stacktrace

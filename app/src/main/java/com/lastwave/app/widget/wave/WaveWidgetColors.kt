@@ -25,7 +25,7 @@ data class WaveWidgetColors(
                 }.getOrNull()
                 if (accent != null && background != null) return derive(accent, dark, background)
             }
-            return derive(if (dark) 0xFFD4193C.toInt() else 0xFF8F001A.toInt(), dark)
+            return derive(if (dark) 0xFFC9FB00.toInt() else 0xFF00666D.toInt(), dark)
         }
 
         fun derive(swatch: Int, dark: Boolean, preferredBackground: Int? = null): WaveWidgetColors {
@@ -33,9 +33,9 @@ data class WaveWidgetColors(
                 WaveColorMath.ensureSaturation(swatch, minimumSpread = 44),
             )
             val background = preferredBackground ?: if (dark) {
-                WaveColorMath.mix(accent, 0xFF2B010B.toInt(), 0.82f)
+                WaveColorMath.mix(accent, 0xFF061416.toInt(), 0.82f)
             } else {
-                WaveColorMath.mix(accent, 0xFFFFE7EA.toInt(), 0.90f)
+                WaveColorMath.mix(accent, 0xFFF7FAF7.toInt(), 0.90f)
             }
             val container = if (dark) {
                 WaveColorMath.mix(accent, background, 0.70f)

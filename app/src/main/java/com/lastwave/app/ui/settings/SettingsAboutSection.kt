@@ -58,8 +58,6 @@ import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
 import androidx.compose.foundation.BorderStroke
-import androidx.compose.foundation.Image
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.layout.ContentScale
 import com.lastwave.app.ui.theme.LocalIsLastWaveTheme
 import com.lastwave.app.ui.theme.SquircleShape
