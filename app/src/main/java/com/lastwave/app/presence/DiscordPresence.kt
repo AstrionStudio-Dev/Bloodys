@@ -115,14 +115,14 @@ object DiscordPresence {
 
     /**
      * Brand mark for the card's small badge and the fallback large image —
-     * this project's hosted logo URL. Discord resolves https URLs in asset
-     * slots exactly like Rich Presence asset keys, so no Developer Portal
-     * upload is required.
+     * this project's hosted logo URL on the active branch. Discord resolves
+     * https URLs in asset slots exactly like Rich Presence asset keys, so no
+     * Developer Portal upload is required.
      */
     const val DISCORD_LOGO_URL =
-        "https://raw.githubusercontent.com/AstrionStudio-Dev/Bloodys/main/assets/bloodys_world_logo.png"
+        "https://raw.githubusercontent.com/AstrionStudio-Dev/Bloodys/bloodys-world-rebrand/assets/bloodys_world_logo.png"
 
-    /** 2 = "Listening to". */
+    /** 2 = Music listening activity type. */
     const val TYPE_LISTENING = 2
 
     fun isConfigured(): Boolean =
@@ -193,15 +193,37 @@ object DiscordPresence {
     }
 
     /**
-     * Cover Discord can actually fetch: the track's own http(s) artwork, else
-     * the hosted logo — exactly what the desktop client sends. A local file
-     * path cannot be fetched by Discord, and the desktop never substitutes a
-     * video thumbnail. Pure so the format stays unit-testable.
+     * Returns true if [url] is a well-formed http(s) URL that Discord can fetch.
+     * Local paths (`file://`, `content://`, `/data/...`), blank strings, and
+     * malformed URIs are rejected so they never produce broken black placeholders.
      */
-    fun largeImage(artworkUrl: String?): String {
-        val artwork = artworkUrl?.trim().orEmpty()
-        return if (artwork.startsWith("http://") || artwork.startsWith("https://")) artwork else DISCORD_LOGO_URL
+    fun isValidImageUrl(url: String?): Boolean {
+        val candidate = url?.trim().orEmpty()
+        if (!candidate.startsWith("http://") && !candidate.startsWith("https://")) return false
+        return runCatching {
+            val uri = java.net.URI(candidate)
+            !uri.host.isNullOrBlank()
+        }.getOrDefault(false)
     }
+
+    /**
+     * Cover Discord can actually fetch: the track's own valid http(s) artwork,
+     * else the hosted logo when [allowLogoImage] is true, else `null` (omit the
+     * image asset rather than showing a broken black placeholder).
+     */
+    fun resolveLargeImage(artworkUrl: String?, allowLogoImage: Boolean = true): String? {
+        val artwork = artworkUrl?.trim().orEmpty()
+        if (isValidImageUrl(artwork)) return artwork
+        if (allowLogoImage && isValidImageUrl(DISCORD_LOGO_URL)) return DISCORD_LOGO_URL
+        return null
+    }
+
+    /**
+     * Cover Discord can actually fetch: the track's own http(s) artwork, else
+     * the hosted logo — kept for callers/tests expecting a non-null fallback string.
+     */
+    fun largeImage(artworkUrl: String?): String =
+        resolveLargeImage(artworkUrl, allowLogoImage = true).orEmpty()
 
     /**
      * Whether the card must read "Playing".
@@ -289,7 +311,11 @@ object DiscordPresence {
      * correct for the rest of the track, and the push throttle can skip
      * position ticks entirely.
      */
-    fun buildActivity(state: MusicPlayerState, nowMs: Long): JsonObject {
+    fun buildActivity(
+        state: MusicPlayerState,
+        nowMs: Long,
+        allowLogoImage: Boolean = true,
+    ): JsonObject {
         val track = requireNotNull(state.current) { "no current track" }
         val title = clip(track.title)
         val duration = durationMs(state)
@@ -314,16 +340,18 @@ object DiscordPresence {
         val quality = qualityLine(state)
         val baseState = stateLine(track.artist, track.album, quality)
         val displayState = if (playing) baseState else clip("Paused \u00B7 $baseState", MAX_STATE)
-        // The desktop card keeps the subtitle for the artist and parks the
-        // audio-format line in the brand badge's tooltip.
+        // Badge tooltip carries "Listening on Bloody's World" + measured audio format.
         val smallText = clip(
             when {
-                !playing && quality.isEmpty() -> "Bloody's World \u00B7 Paused"
-                !playing -> "Bloody's World \u00B7 Paused \u00B7 $quality"
-                quality.isEmpty() -> "Bloody's World"
-                else -> "Bloody's World \u00B7 $quality"
+                !playing && quality.isEmpty() -> "Listening on Bloody's World \u00B7 Paused"
+                !playing -> "Listening on Bloody's World \u00B7 Paused \u00B7 $quality"
+                quality.isEmpty() -> "Listening on Bloody's World"
+                else -> "Listening on Bloody's World \u00B7 $quality"
             },
         )
+
+        val resolvedLarge = resolveLargeImage(track.artworkUrl, allowLogoImage)
+        val resolvedSmall = DISCORD_LOGO_URL.takeIf { allowLogoImage && isValidImageUrl(it) }
 
         return buildJsonObject {
             put("type", TYPE_LISTENING)
@@ -331,14 +359,18 @@ object DiscordPresence {
             put("details", title)
             put("state", displayState)
             timestamps?.let { put("timestamps", it) }
-            put("assets", buildJsonObject {
-                put("large_image", largeImage(track.artworkUrl))
-                put("large_text", if (album.isEmpty()) title else clip(album))
-                // Brand badge, drawn as the little corner overlay; its tooltip
-                // carries the audio-format line, exactly as on desktop.
-                put("small_image", DISCORD_LOGO_URL)
-                put("small_text", smallText)
-            })
+            if (resolvedLarge != null || resolvedSmall != null) {
+                put("assets", buildJsonObject {
+                    if (resolvedLarge != null) {
+                        put("large_image", resolvedLarge)
+                        put("large_text", if (album.isEmpty()) title else clip(album))
+                    }
+                    if (resolvedSmall != null) {
+                        put("small_image", resolvedSmall)
+                        put("small_text", smallText)
+                    }
+                })
+            }
             putJsonArray("buttons") {
                 // Buttons are plain URLs and cannot detect the app, so the
                 // first one opens the track itself rather than a search page.

@@ -1537,7 +1537,7 @@ object SettingsSearchIndex {
                     subtitle = "Show the playing track, quality and cover on your Discord profile",
                     keywords = listOf(
                         "discord", "rich presence", "discord rpc", "now playing discord",
-                        "discord status", "listening to", "presence", "show what im playing"
+                        "discord status", "listening on", "presence", "show what im playing"
                     ),
                     icon = SettingsServiceGlyphs.Discord,
                     iconContainer = { MaterialTheme.colorScheme.secondaryContainer },

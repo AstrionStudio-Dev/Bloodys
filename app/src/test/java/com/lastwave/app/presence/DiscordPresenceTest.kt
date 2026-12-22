@@ -155,7 +155,7 @@ class DiscordPresenceTest {
         // tooltip carries the measured audio-format line.
         assertEquals(DiscordPresence.DISCORD_LOGO_URL, playing["small_image"]?.jsonPrimitive?.content)
         assertEquals(
-            "Bloody's World \u00B7 Hi-Res Lossless \u00B7 24-bit \u00B7 96 kHz",
+            "Listening on Bloody's World \u00B7 Hi-Res Lossless \u00B7 24-bit \u00B7 96 kHz",
             playing["small_text"]?.jsonPrimitive?.content,
         )
 
@@ -164,7 +164,7 @@ class DiscordPresenceTest {
             state(isLossless = false, bitDepth = null, samplingRateKHz = null, audioCodec = null, bitrateKbps = 128),
             NOW_MS,
         )["assets"]!!.jsonObject
-        assertEquals("Bloody's World", lossy["small_text"]?.jsonPrimitive?.content)
+        assertEquals("Listening on Bloody's World", lossy["small_text"]?.jsonPrimitive?.content)
 
         // No album: the title stands in, exactly as on desktop.
         val noAlbum = DiscordPresence.buildActivity(state(track = track(album = null)), NOW_MS)["assets"]!!.jsonObject
@@ -276,6 +276,23 @@ class DiscordPresenceTest {
             DiscordPresence.largeImage("/data/user/0/com.lastwave.app/files/cover.jpg"),
         )
         assertEquals(DiscordPresence.DISCORD_LOGO_URL, DiscordPresence.largeImage(""))
+        assertTrue(DiscordPresence.DISCORD_LOGO_URL.contains("/bloodys-world-rebrand/"))
+    }
+
+    @Test
+    fun hidesBrokenLogoInsteadOfRenderingPlaceholder() {
+        val withArt = DiscordPresence.buildActivity(state(), NOW_MS, allowLogoImage = false)
+        val withArtAssets = withArt["assets"]!!.jsonObject
+        assertEquals("https://lh3.googleusercontent.com/cover=abc", withArtAssets["large_image"]?.jsonPrimitive?.content)
+        assertNull(withArtAssets["small_image"])
+        assertNull(withArtAssets["small_text"])
+
+        val withoutArt = DiscordPresence.buildActivity(
+            state(track = track(artworkUrl = null)),
+            NOW_MS,
+            allowLogoImage = false,
+        )
+        assertNull(withoutArt["assets"])
     }
 
     @Test

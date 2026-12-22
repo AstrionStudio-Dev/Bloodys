@@ -29,6 +29,9 @@ import com.lastwave.app.data.artwork.DeferredArtworkLookup
 import com.lastwave.app.playback.MusicPlayer
 import com.lastwave.app.playback.MusicPlayerState
 import dagger.hilt.android.qualifiers.ApplicationContext
+import java.net.HttpURLConnection
+import java.net.URL
+import java.util.concurrent.ConcurrentHashMap
 import javax.inject.Inject
 import javax.inject.Singleton
 import kotlinx.coroutines.CancellationException
@@ -41,6 +44,7 @@ import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
+import kotlinx.coroutines.withContext
 
 /**
  * Publishes what is playing to Discord as a Rich Presence activity.
@@ -90,6 +94,7 @@ class DiscordPresenceManager @Inject constructor(
     @Volatile private var lastKey = ""
     private var lastPushMs = 0L
     private var lastEndMs = 0L
+    private val reachableUrlCache = ConcurrentHashMap<String, Boolean>()
     private val deferredArtwork = DeferredArtworkLookup(
         scope = applicationScope,
         source = "discord",
@@ -192,22 +197,30 @@ class DiscordPresenceManager @Inject constructor(
             // Spotify -> YouTube) has resolved for this title+artist. Either
             // way Discord gets a fetchable cover instead of the logo key.
             val ownArt = track.artworkUrl?.trim()
-                ?.takeIf { it.startsWith("http://") || it.startsWith("https://") }
+                ?.takeIf { DiscordPresence.isValidImageUrl(it) }
             val pipelineArt = resolvedArt[ArtworkNormalizer.cacheKey(track.title, track.artist)]
-                ?.takeIf { it.startsWith("http://") || it.startsWith("https://") }
+                ?.takeIf { DiscordPresence.isValidImageUrl(it) }
             if (ownArt == null && pipelineArt == null) {
                 // Nothing cached yet. Wait before Deezer/iTunes/Tidal so a
                 // skip does not search. The publish re-emits `resolved`,
                 // which re-runs this evaluation with art.
                 deferredArtwork.request(track.title, track.artist)
             }
+            val verifiedOwnArt = ownArt?.takeIf { isImageReachable(it) }
+            val verifiedPipelineArt = if (verifiedOwnArt == null) {
+                pipelineArt?.takeIf { isImageReachable(it) }
+            } else {
+                null
+            }
+            val verifiedArtUrl = verifiedOwnArt ?: verifiedPipelineArt
+            val logoReachable = isImageReachable(DiscordPresence.DISCORD_LOGO_URL)
             val effectiveState =
-                if (pipelineArt != null && pipelineArt != track.artworkUrl) {
-                    state.copy(current = track.copy(artworkUrl = pipelineArt))
+                if (verifiedArtUrl != track.artworkUrl) {
+                    state.copy(current = track.copy(artworkUrl = verifiedArtUrl))
                 } else {
                     state
                 }
-            val key = DiscordPresence.signature(effectiveState)
+            val key = DiscordPresence.signature(effectiveState) + "|logo=$logoReachable"
             // Remaining time on the elapsed clock: constant while playing, so it
             // only moves on a seek, which must repush or the bar stays wrong.
             // A paused card has no bar, and its endMs drifts with the clock.
@@ -223,7 +236,13 @@ class DiscordPresenceManager @Inject constructor(
                 return
             }
             val sent = runCatching {
-                active.setActivity(DiscordPresence.buildActivity(effectiveState, System.currentTimeMillis()))
+                active.setActivity(
+                    DiscordPresence.buildActivity(
+                        state = effectiveState,
+                        nowMs = System.currentTimeMillis(),
+                        allowLogoImage = logoReachable,
+                    ),
+                )
             }.onFailure {
                 Log.w(TAG, "Discord presence push failed", it)
             }.getOrDefault(false)
@@ -285,8 +304,53 @@ class DiscordPresenceManager @Inject constructor(
             .onFailure { Log.d(TAG, "Discord transport close ignored", it) }
     }
 
+    /**
+     * Checks whether [url] responds with a fetchable image so Discord never receives
+     * a broken/404 URL that renders as a black spot or placeholder.
+     */
+    private suspend fun isImageReachable(url: String): Boolean {
+        if (!DiscordPresence.isValidImageUrl(url)) return false
+        reachableUrlCache[url]?.let { return it }
+        return withContext(Dispatchers.IO) {
+            var definitive = false
+            val ok = try {
+                val probe: (String, Boolean) -> Int = { method, range ->
+                    val conn = (URL(url).openConnection() as HttpURLConnection).apply {
+                        requestMethod = method
+                        connectTimeout = IMAGE_CHECK_TIMEOUT_MS
+                        readTimeout = IMAGE_CHECK_TIMEOUT_MS
+                        instanceFollowRedirects = true
+                        setRequestProperty("User-Agent", "BloodysWorld/1.0")
+                        if (range) setRequestProperty("Range", "bytes=0-0")
+                    }
+                    try {
+                        val code = conn.responseCode
+                        val contentType = conn.contentType?.lowercase().orEmpty()
+                        val validType = contentType.isEmpty() || contentType.startsWith("image/")
+                        if (code in 200..299 && !validType) 415 else code
+                    } finally {
+                        conn.disconnect()
+                    }
+                }
+                var code = probe("HEAD", false)
+                if (code == 405 || code == 403 || code == 501) {
+                    code = probe("GET", true)
+                }
+                definitive = code in 200..299 || code in 400..499
+                code in 200..299
+            } catch (_: Exception) {
+                false
+            }
+            if (definitive) {
+                reachableUrlCache[url] = ok
+            }
+            ok
+        }
+    }
+
     private companion object {
         const val TAG = "DiscordPresence"
         const val SEEK_TOLERANCE_MS = 3_000L
+        const val IMAGE_CHECK_TIMEOUT_MS = 2_500
     }
 }
