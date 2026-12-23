@@ -1769,32 +1769,15 @@ object SettingsSearchIndex {
             )
             add(
                 SettingsEntry(
-                    id = "about.telegram_support",
-                    title = "Telegram Updates & Support",
-                    subtitle = "Join @clashprojects on Telegram for app news, beta builds, and support",
-                    keywords = listOf(
-                        "telegram", "support", "community", "chat", "clashprojects", "help",
-                        "updates channel", "news"
-                    ),
-                    icon = Icons.AutoMirrored.Rounded.Send,
-                    iconContainer = { MaterialTheme.colorScheme.primaryContainer },
-                    iconTint = { MaterialTheme.colorScheme.onPrimaryContainer },
-                    parentTab = SettingsTab.ABOUT,
-                    section = "About & Community",
-                    type = EntryType.ACTION,
-                )
-            )
-            add(
-                SettingsEntry(
                     id = "about.discord_support",
-                    title = "Discord Support",
-                    subtitle = "Join our Discord community server for support and feedback",
+                    title = "Updates & Support",
+                    subtitle = "Join our Discord community server for updates, support, and feedback",
                     keywords = listOf(
-                        "discord", "community", "chat", "support", "feedback", "server", "discussion"
+                        "discord", "updates", "community", "chat", "support", "feedback", "server", "discussion"
                     ),
                     icon = Icons.Rounded.Group,
-                    iconContainer = { MaterialTheme.colorScheme.tertiaryContainer },
-                    iconTint = { MaterialTheme.colorScheme.onTertiaryContainer },
+                    iconContainer = { MaterialTheme.colorScheme.primaryContainer },
+                    iconTint = { MaterialTheme.colorScheme.onPrimaryContainer },
                     parentTab = SettingsTab.ABOUT,
                     section = "About & Community",
                     type = EntryType.ACTION,

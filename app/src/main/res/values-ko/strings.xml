@@ -281,7 +281,7 @@
     <string name="settings_check_updates">업데이트 확인</string>
     <string name="settings_source_code">소스 코드</string>
     <string name="settings_desktop_app">데스크톱 앱 다운로드</string>
-    <string name="about_made_by">Made by Bloody.exe</string>
+    <string name="about_made_by">Made by bloody.code</string>
     <!-- Common dialog buttons -->
     <string name="common_cancel">취소</string>
     <string name="common_done">완료</string>

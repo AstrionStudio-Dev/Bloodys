@@ -281,7 +281,7 @@
     <string name="settings_check_updates">Провери ажурирања</string>
     <string name="settings_source_code">Изворни код</string>
     <string name="settings_desktop_app">Преузми десктоп апликацију</string>
-    <string name="about_made_by">Made by Bloody.exe</string>
+    <string name="about_made_by">Made by bloody.code</string>
     <!-- Common dialog buttons -->
     <string name="common_cancel">Откажи</string>
     <string name="common_done">Готово</string>

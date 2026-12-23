@@ -281,7 +281,7 @@
     <string name="settings_check_updates">Se etter oppdateringer</string>
     <string name="settings_source_code">Kildekode</string>
     <string name="settings_desktop_app">Last ned skrivebordsappen</string>
-    <string name="about_made_by">Made by Bloody.exe</string>
+    <string name="about_made_by">Made by bloody.code</string>
     <!-- Common dialog buttons -->
     <string name="common_cancel">Avbryt</string>
     <string name="common_done">Ferdig</string>

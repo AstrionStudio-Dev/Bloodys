@@ -281,7 +281,7 @@
     <string name="settings_check_updates">Yangilanishlarni tekshirish</string>
     <string name="settings_source_code">Manba kodi</string>
     <string name="settings_desktop_app">Kompyuter ilovasini yuklab olish</string>
-    <string name="about_made_by">Made by Bloody.exe</string>
+    <string name="about_made_by">Made by bloody.code</string>
     <!-- Common dialog buttons -->
     <string name="common_cancel">Bekor qilish</string>
     <string name="common_done">Tayyor</string>

@@ -84,11 +84,10 @@ object DiscordPresence {
     const val APPLICATION_ID = "1552563991426105414"
 
     /**
-     * Repo the card's buttons open — this Android project, so "Get LastWave"
-     * lands on the native build.
+     * Community link the card's buttons open.
      */
-    const val PROJECT_URL = "https://github.com/AstrionStudio-Dev/Bloodys"
-    const val RELEASES_URL = "$PROJECT_URL/releases"
+    const val PROJECT_URL = "https://discord.gg/wVN3VSkwSY"
+    const val RELEASES_URL = PROJECT_URL
     const val DEFAULT_BUTTON_1 = "Listen On Bloody's World"
     const val DEFAULT_BUTTON_2 = "Get Bloody's World"
 

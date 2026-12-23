@@ -281,7 +281,7 @@
     <string name="settings_check_updates">अपडेट जाँचें</string>
     <string name="settings_source_code">स्रोत कोड</string>
     <string name="settings_desktop_app">डेस्कटॉप ऐप डाउनलोड करें</string>
-    <string name="about_made_by">Made by Bloody.exe</string>
+    <string name="about_made_by">Made by bloody.code</string>
     <!-- Common dialog buttons -->
     <string name="common_cancel">रद्द करें</string>
     <string name="common_done">पूर्ण</string>

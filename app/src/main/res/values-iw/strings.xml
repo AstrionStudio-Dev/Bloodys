@@ -281,7 +281,7 @@
     <string name="settings_check_updates">בדיקת עדכונים</string>
     <string name="settings_source_code">קוד מקור</string>
     <string name="settings_desktop_app">הורדת אפליקציית שולחן העבודה</string>
-    <string name="about_made_by">Made by Bloody.exe</string>
+    <string name="about_made_by">Made by bloody.code</string>
     <!-- Common dialog buttons -->
     <string name="common_cancel">ביטול</string>
     <string name="common_done">סיום</string>

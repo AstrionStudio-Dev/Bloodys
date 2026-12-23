@@ -281,7 +281,7 @@
     <string name="settings_check_updates">Cerca aggiornamenti</string>
     <string name="settings_source_code">Codice sorgente</string>
     <string name="settings_desktop_app">Scarica l\'app desktop</string>
-    <string name="about_made_by">Made by Bloody.exe</string>
+    <string name="about_made_by">Made by bloody.code</string>
     <!-- Common dialog buttons -->
     <string name="common_cancel">Annulla</string>
     <string name="common_done">Fine</string>

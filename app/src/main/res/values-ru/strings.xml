@@ -281,7 +281,7 @@
     <string name="settings_check_updates">Проверить обновления</string>
     <string name="settings_source_code">Исходный код</string>
     <string name="settings_desktop_app">Скачать приложение для рабочего стола</string>
-    <string name="about_made_by">Made by Bloody.exe</string>
+    <string name="about_made_by">Made by bloody.code</string>
     <!-- Common dialog buttons -->
     <string name="common_cancel">Отмена</string>
     <string name="common_done">Готово</string>

@@ -281,7 +281,7 @@
     <string name="settings_check_updates">Vérifier les mises à jour</string>
     <string name="settings_source_code">Code source</string>
     <string name="settings_desktop_app">Télécharger l\'application de bureau</string>
-    <string name="about_made_by">Made by Bloody.exe</string>
+    <string name="about_made_by">Made by bloody.code</string>
     <!-- Common dialog buttons -->
     <string name="common_cancel">Annuler</string>
     <string name="common_done">Terminé</string>

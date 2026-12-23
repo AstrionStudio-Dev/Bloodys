@@ -4,7 +4,7 @@ import androidx.annotation.StringRes
 import com.bloodysworld.app.R
 
 internal object SupportLinks {
-    const val GITHUB_REPO_URL = "https://github.com/AstrionStudio-Dev/Bloodys"
+    const val GITHUB_REPO_URL = "https://discord.gg/wVN3VSkwSY"
     const val DISCORD_SERVER_URL = "https://discord.gg/wVN3VSkwSY"
     const val BUY_ME_A_COFFEE_URL = "https://buymeacoffee.com/ajisth"
 

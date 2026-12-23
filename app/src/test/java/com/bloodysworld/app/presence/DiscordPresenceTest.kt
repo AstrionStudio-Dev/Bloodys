@@ -181,17 +181,16 @@ class DiscordPresenceTest {
             buttons[0].jsonObject["url"]?.jsonPrimitive?.content,
         )
         assertEquals("Get Bloody's World", buttons[1].jsonObject["label"]?.jsonPrimitive?.content)
-        // Native build, not the desktop one.
         assertEquals(
-            "https://github.com/AstrionStudio-Dev/Bloodys",
+            "https://discord.gg/wVN3VSkwSY",
             buttons[1].jsonObject["url"]?.jsonPrimitive?.content,
         )
 
         // No video id (a local/downloaded file): the first button has nowhere
-        // to deep-link, so it falls back to the releases page.
+        // to deep-link, so it falls back to the project URL.
         val local = DiscordPresence.buildActivity(state(track = track(videoId = null)), NOW_MS)["buttons"]!!.jsonArray
         assertEquals(
-            "https://github.com/AstrionStudio-Dev/Bloodys/releases",
+            "https://discord.gg/wVN3VSkwSY",
             local[0].jsonObject["url"]?.jsonPrimitive?.content,
         )
     }

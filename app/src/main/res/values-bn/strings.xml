@@ -286,7 +286,7 @@
     <string name="settings_check_updates">আপডেটের জন্য চেক করুন</string>
     <string name="settings_source_code">সোর্স কোড</string>
     <string name="settings_desktop_app">ডেস্কটপ অ্যাপ ডাউনলোড করুন</string>
-    <string name="about_made_by">Made by Bloody.exe</string>
+    <string name="about_made_by">Made by bloody.code</string>
     <!-- Common dialog buttons -->
     <string name="common_cancel">বাতিল</string>
     <string name="common_done">সম্পন্ন</string>

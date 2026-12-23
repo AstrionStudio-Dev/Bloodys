@@ -281,7 +281,7 @@
     <string name="settings_check_updates">Buscar actualizaciones</string>
     <string name="settings_source_code">Código fuente</string>
     <string name="settings_desktop_app">Descargar la app de escritorio</string>
-    <string name="about_made_by">Made by Bloody.exe</string>
+    <string name="about_made_by">Made by bloody.code</string>
     <!-- Common dialog buttons -->
     <string name="common_cancel">Cancelar</string>
     <string name="common_done">Listo</string>

@@ -281,7 +281,7 @@
     <string name="settings_check_updates">Tarkista päivitykset</string>
     <string name="settings_source_code">Lähdekoodi</string>
     <string name="settings_desktop_app">Lataa Työpöytäsovellus</string>
-    <string name="about_made_by">Made by Bloody.exe</string>
+    <string name="about_made_by">Made by bloody.code</string>
     <!-- Common dialog buttons -->
     <string name="common_cancel">Peruuta</string>
     <string name="common_done">Valmis</string>

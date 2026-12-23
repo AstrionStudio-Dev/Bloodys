@@ -281,7 +281,7 @@
     <string name="settings_check_updates">檢查更新</string>
     <string name="settings_source_code">原始碼</string>
     <string name="settings_desktop_app">下載桌面版應用程式</string>
-    <string name="about_made_by">Made by Bloody.exe</string>
+    <string name="about_made_by">Made by bloody.code</string>
     <!-- Common dialog buttons -->
     <string name="common_cancel">取消</string>
     <string name="common_done">完成</string>

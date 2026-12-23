@@ -299,7 +299,7 @@
     <string name="settings_check_updates">Check for Updates</string>
     <string name="settings_source_code">Source Code</string>
     <string name="settings_desktop_app">Download Desktop App</string>
-    <string name="about_made_by">Made by Bloody.exe</string>
+    <string name="about_made_by">Made by bloody.code</string>
 
     <!-- Common dialog buttons -->
     <string name="common_cancel">Cancel</string>
@@ -1166,7 +1166,7 @@
     <string name="set_cat_data">Data &amp; Storage</string>
     <string name="set_cat_data_sub">Backup &amp; Restore, Cache clearing, CSV history, Reset data</string>
     <string name="set_cat_about">About &amp; System</string>
-    <string name="set_cat_about_sub">App language, Updates, Community, Diagnostics, Source code</string>
+    <string name="set_cat_about_sub">App language, Updates, Discord, Diagnostics</string>
     <string name="set_dlq_suffix">Lossless &amp; YouTube</string>
     <string name="battery_restricted_warning">Music will stop in the background. Set App info → Battery to Unrestricted.</string>
     <string name="set_battery_restricted">Restricted • Tap to exempt from Samsung Device Care / sleeping apps</string>
