@@ -358,37 +358,35 @@ internal fun AppIconSelectorCard(
                                 horizontalAlignment = Alignment.CenterHorizontally,
                                 modifier = Modifier
                                     .clip(RoundedCornerShape(14.dp))
+                                    .then(
+                                        if (isSelected) {
+                                            Modifier.border(2.dp, MaterialTheme.colorScheme.primary, RoundedCornerShape(14.dp))
+                                        } else {
+                                            Modifier
+                                        }
+                                    )
                                     .clickable {
                                         com.lastwave.app.data.local.AppIconManager.updateSplashTheme(textContext, icon)
                                         onSelectAppIcon(icon)
                                     }
-                                    .padding(vertical = 6.dp, horizontal = 4.dp),
+                                    .padding(vertical = 8.dp, horizontal = 6.dp),
                             ) {
-                                val iconFrameShape = SquircleShape(14.dp)
-                                val useNativeSquircle = icon == AppIcon.DEFAULT || icon == AppIcon.DESKTOP
+                                val isTransparentLogo = icon == AppIcon.DEFAULT || icon == AppIcon.DESKTOP
                                 Box(
                                     modifier = Modifier
-                                        .size(56.dp)
+                                        .size(52.dp)
                                         .then(
-                                            if (!useNativeSquircle) {
+                                            if (!isTransparentLogo) {
                                                 Modifier
-                                                    .clip(iconFrameShape)
+                                                    .clip(SquircleShape(14.dp))
                                                     .background(colorResource(icon.backgroundRes))
                                             } else {
                                                 Modifier
                                             }
-                                        )
-                                        .then(
-                                            if (isSelected) {
-                                                Modifier.border(2.5.dp, MaterialTheme.colorScheme.primary, iconFrameShape)
-                                            } else {
-                                                Modifier.border(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.4f), iconFrameShape)
-                                            }
-                                        )
-                                        .padding(if (useNativeSquircle) 4.dp else 0.dp),
+                                        ),
                                     contentAlignment = Alignment.Center,
                                 ) {
-                                    if (useNativeSquircle) {
+                                    if (isTransparentLogo) {
                                         Image(
                                             painter = painterResource(icon.logoRes),
                                             contentDescription = stringResource(icon.titleRes),
@@ -529,30 +527,15 @@ internal fun AboutCard(
                 .padding(vertical = 28.dp, horizontal = 20.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            val useNativeSquircle = appIcon == AppIcon.DEFAULT || appIcon == AppIcon.DESKTOP
-            if (useNativeSquircle) {
-                Image(
-                    painter = painterResource(appIcon.logoRes),
-                    contentDescription = "Bloody's World",
-                    contentScale = ContentScale.Fit,
-                    modifier = Modifier.size(80.dp),
-                )
-            } else {
-                Box(
-                    Modifier
-                        .size(72.dp)
-                        .clip(SquircleShape(18.dp))
-                        .background(colorResource(appIcon.backgroundRes)),
-                    contentAlignment = Alignment.Center,
-                ) {
-                    Icon(
-                        painter = painterResource(appIcon.logoRes),
-                        contentDescription = "Bloody's World",
-                        tint = Color.Unspecified,
-                        modifier = Modifier.size(72.dp),
-                    )
-                }
-            }
+            // In-app logos always preserve the original transparent logo with zero container/backdrop.
+            Image(
+                painter = painterResource(
+                    if (appIcon == AppIcon.DESKTOP) appIcon.logoRes else R.drawable.ic_launcher_logo,
+                ),
+                contentDescription = "Bloody's World",
+                contentScale = ContentScale.Fit,
+                modifier = Modifier.size(84.dp),
+            )
             Spacer(Modifier.height(14.dp))
             Text("Bloody's World", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
             Spacer(Modifier.height(8.dp))

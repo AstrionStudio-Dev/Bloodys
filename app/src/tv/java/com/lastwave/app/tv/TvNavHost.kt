@@ -303,19 +303,12 @@ internal fun TvNavHost(navController: NavHostController) {
 private fun LaunchGate() {
     Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
-            Surface(
-                shape = RoundedCornerShape(28.dp),
-                color = androidx.compose.ui.graphics.Color(0xFF2B010B),
-                tonalElevation = 6.dp,
-                shadowElevation = 10.dp,
+            androidx.compose.foundation.Image(
+                painter = painterResource(com.lastwave.app.R.drawable.ic_launcher_logo),
+                contentDescription = null,
+                contentScale = androidx.compose.ui.layout.ContentScale.Fit,
                 modifier = Modifier.size(88.dp),
-            ) {
-                androidx.compose.foundation.Image(
-                    painter = painterResource(com.lastwave.app.R.drawable.ic_launcher_foreground),
-                    contentDescription = null,
-                    modifier = Modifier.fillMaxSize(),
-                )
-            }
+            )
             Spacer(Modifier.height(18.dp))
             Text("Bloody's World", style = MaterialTheme.typography.headlineSmall)
             Spacer(Modifier.height(20.dp))

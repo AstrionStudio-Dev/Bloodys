@@ -5,10 +5,10 @@
          never flashes a mismatched color. -->
     <color name="splash_background">#FF100F0F</color>
 
-    <!-- Bloody's World app icon: Cherry Cola dark-red backdrop behind the uncropped squircle logo. -->
-    <color name="ic_launcher_background">#FF2B010B</color>
-    <color name="splash_logo_foreground">#FFFFE7EA</color>
-    <color name="ic_launcher_background_desktop">#FF540012</color>
+    <!-- Bloody's World app icon: Cherry Red backdrop behind the centered 7-bar logo. -->
+    <color name="ic_launcher_background">#FFD2042D</color>
+    <color name="splash_logo_foreground">#FFFFFFFF</color>
+    <color name="ic_launcher_background_desktop">#FFB80024</color>
     <color name="ic_launcher_background_white">#FFFFFFFF</color>
     <color name="ic_launcher_background_black">#FF000000</color>
     <color name="splash_logo_foreground_desktop">#FFFFFFFF</color>
