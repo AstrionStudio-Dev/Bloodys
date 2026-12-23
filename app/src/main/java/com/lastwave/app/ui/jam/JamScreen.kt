@@ -145,22 +145,22 @@ fun JamScreen(
     val isDark = LocalIsDarkTheme.current
     val isSignature = com.lastwave.app.ui.theme.LocalIsLastWaveTheme.current
     val jamAccent = if (isSignature) {
-        if (isDark) Color(0xFFFF6B7A) else Color(0xFF8F001A)
+        if (isDark) Color(0xFFD00018) else Color(0xFFB60016)
     } else {
         if (isDark) Color(0xFFC9FB00) else Color(0xFF2E6B12)
     }
     val onJamAccent = if (isSignature) {
-        if (isDark) Color(0xFF2B010B) else Color(0xFFFFE7EA)
+        Color.White
     } else {
         if (isDark) Color(0xFF012226) else Color.White
     }
     val jamAccentContainer = if (isSignature) {
-        if (isDark) Color(0xFFD4193C).copy(alpha = 0.22f) else Color(0xFF8F001A).copy(alpha = 0.12f)
+        if (isDark) Color(0xFF9D0013) else Color(0xFFB60016).copy(alpha = 0.14f)
     } else {
         if (isDark) Color(0xFFC9FB00).copy(alpha = 0.16f) else Color(0xFF2E6B12).copy(alpha = 0.12f)
     }
     val onJamAccentContainer = if (isSignature) {
-        if (isDark) Color(0xFFFFE7EA) else Color(0xFF8F001A)
+        if (isDark) Color.White else Color(0xFF67000B)
     } else {
         if (isDark) Color(0xFFC9FB00) else Color(0xFF2E6B12)
     }

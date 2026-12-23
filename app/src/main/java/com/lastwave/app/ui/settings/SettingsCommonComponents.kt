@@ -58,6 +58,7 @@ import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
 import androidx.compose.foundation.BorderStroke
+import com.lastwave.app.ui.theme.LocalIsDarkTheme
 import com.lastwave.app.ui.theme.LocalIsLastWaveTheme
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -342,11 +343,16 @@ internal fun rememberPressScale(interactionSource: MutableInteractionSource): St
 
 @Composable
 internal fun SectionLabel(text: String) {
+    val labelColor = if (LocalIsLastWaveTheme.current && LocalIsDarkTheme.current) {
+        Color.White
+    } else {
+        MaterialTheme.colorScheme.primary
+    }
     Text(
         text = text,
         style = MaterialTheme.typography.titleSmall,
         fontWeight = FontWeight.Bold,
-        color = MaterialTheme.colorScheme.primary,
+        color = labelColor,
         modifier = Modifier.padding(start = 4.dp, bottom = 2.dp),
         maxLines = 1,
         overflow = TextOverflow.Ellipsis,
@@ -380,27 +386,33 @@ internal fun IconBadge(painter: Painter, container: Color, tint: Color, modifier
 }
 
 @Composable
-internal fun lastWaveSwitchColors(): SwitchColors = SwitchDefaults.colors(
-    checkedThumbColor = MaterialTheme.colorScheme.onPrimary,
-    checkedTrackColor = MaterialTheme.colorScheme.primary,
-    checkedBorderColor = MaterialTheme.colorScheme.primary,
-    uncheckedThumbColor = MaterialTheme.colorScheme.outline,
-    uncheckedTrackColor = MaterialTheme.colorScheme.surfaceContainerHighest,
-    uncheckedBorderColor = MaterialTheme.colorScheme.outline,
-    disabledCheckedThumbColor = MaterialTheme.colorScheme.surface,
-    disabledCheckedTrackColor = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.12f),
-    disabledUncheckedThumbColor = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.38f),
-    disabledUncheckedTrackColor = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.12f),
-)
+internal fun lastWaveSwitchColors(): SwitchColors {
+    val isSignatureDark = LocalIsLastWaveTheme.current && LocalIsDarkTheme.current
+    return SwitchDefaults.colors(
+        checkedThumbColor = MaterialTheme.colorScheme.onPrimary,
+        checkedTrackColor = MaterialTheme.colorScheme.primary,
+        checkedBorderColor = if (isSignatureDark) Color(0xFFD00018) else MaterialTheme.colorScheme.primary,
+        uncheckedThumbColor = if (isSignatureDark) Color(0xFFF2D4D7) else MaterialTheme.colorScheme.outline,
+        uncheckedTrackColor = if (isSignatureDark) Color(0xFF67000B) else MaterialTheme.colorScheme.surfaceContainerHighest,
+        uncheckedBorderColor = MaterialTheme.colorScheme.outline,
+        disabledCheckedThumbColor = MaterialTheme.colorScheme.surface,
+        disabledCheckedTrackColor = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.12f),
+        disabledUncheckedThumbColor = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.38f),
+        disabledUncheckedTrackColor = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.12f),
+    )
+}
 
 @Composable
-internal fun lastWaveSliderColors(): SliderColors = SliderDefaults.colors(
-    thumbColor = MaterialTheme.colorScheme.primary,
-    activeTrackColor = MaterialTheme.colorScheme.primary,
-    inactiveTrackColor = MaterialTheme.colorScheme.surfaceContainerHighest,
-    activeTickColor = MaterialTheme.colorScheme.onPrimary.copy(alpha = 0.5f),
-    inactiveTickColor = MaterialTheme.colorScheme.outline.copy(alpha = 0.5f),
-)
+internal fun lastWaveSliderColors(): SliderColors {
+    val isSignatureDark = LocalIsLastWaveTheme.current && LocalIsDarkTheme.current
+    return SliderDefaults.colors(
+        thumbColor = if (isSignatureDark) Color(0xFFD00018) else MaterialTheme.colorScheme.primary,
+        activeTrackColor = MaterialTheme.colorScheme.primary,
+        inactiveTrackColor = MaterialTheme.colorScheme.surfaceContainerHighest,
+        activeTickColor = MaterialTheme.colorScheme.onPrimary.copy(alpha = 0.5f),
+        inactiveTickColor = MaterialTheme.colorScheme.outline.copy(alpha = 0.5f),
+    )
+}
 
 @Composable
 internal fun SettingsToggleCard(

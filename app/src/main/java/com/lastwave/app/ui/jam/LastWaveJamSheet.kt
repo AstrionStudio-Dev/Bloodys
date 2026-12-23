@@ -123,12 +123,12 @@ fun LastWaveJamSheet(
     val isDark = com.lastwave.app.ui.theme.LocalIsDarkTheme.current
     val isSignature = com.lastwave.app.ui.theme.LocalIsLastWaveTheme.current
     val LimeAccent = if (isSignature) {
-        if (isDark) Color(0xFFFF6B7A) else Color(0xFF8F001A)
+        if (isDark) Color(0xFFD00018) else Color(0xFFB60016)
     } else {
         if (isDark) Color(0xFFC9FB00) else Color(0xFF2E6B12)
     }
     val DarkTeal = if (isSignature) {
-        if (isDark) Color(0xFF2B010B) else Color(0xFFFFE7EA)
+        Color.White
     } else {
         if (isDark) Color(0xFF012226) else Color.White
     }

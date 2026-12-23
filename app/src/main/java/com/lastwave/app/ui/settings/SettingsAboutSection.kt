@@ -59,6 +59,7 @@ import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.ui.layout.ContentScale
+import com.lastwave.app.ui.theme.LocalIsDarkTheme
 import com.lastwave.app.ui.theme.LocalIsLastWaveTheme
 import com.lastwave.app.ui.theme.SquircleShape
 import androidx.compose.foundation.background
@@ -354,13 +355,18 @@ internal fun AppIconSelectorCard(
                     ) {
                         AppIcon.entries.forEach { icon ->
                             val isSelected = (icon == currentIcon)
+                            val isSignatureDark = LocalIsLastWaveTheme.current && LocalIsDarkTheme.current
                             Column(
                                 horizontalAlignment = Alignment.CenterHorizontally,
                                 modifier = Modifier
                                     .clip(RoundedCornerShape(14.dp))
                                     .then(
                                         if (isSelected) {
-                                            Modifier.border(2.dp, MaterialTheme.colorScheme.primary, RoundedCornerShape(14.dp))
+                                            Modifier.border(
+                                                2.dp,
+                                                if (isSignatureDark) Color(0xFFD00018) else MaterialTheme.colorScheme.primary,
+                                                RoundedCornerShape(14.dp),
+                                            )
                                         } else {
                                             Modifier
                                         }
@@ -407,7 +413,11 @@ internal fun AppIconSelectorCard(
                                     text = stringResource(icon.titleRes),
                                     style = MaterialTheme.typography.labelSmall,
                                     fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Normal,
-                                    color = if (isSelected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface,
+                                    color = if (isSelected) {
+                                        if (isSignatureDark) Color.White else MaterialTheme.colorScheme.primary
+                                    } else {
+                                        MaterialTheme.colorScheme.onSurface
+                                    },
                                     textAlign = TextAlign.Center,
                                 )
                             }
@@ -445,7 +455,7 @@ internal fun ThemeModeSelectorCard(
                 Icon(
                     imageVector = Icons.Rounded.BrightnessAuto,
                     contentDescription = null,
-                    tint = MaterialTheme.colorScheme.primary,
+                    tint = if (LocalIsLastWaveTheme.current && LocalIsDarkTheme.current) Color.White else MaterialTheme.colorScheme.primary,
                     modifier = Modifier.size(24.dp),
                 )
                 Spacer(Modifier.width(16.dp))
@@ -512,18 +522,6 @@ internal fun AboutCard(
         Column(
             Modifier
                 .fillMaxWidth()
-                .then(
-                    if (isSignatureTheme) {
-                        Modifier.background(
-                            Brush.verticalGradient(
-                                0f to MaterialTheme.colorScheme.surfaceContainerHigh.copy(alpha = 0.65f),
-                                1f to MaterialTheme.colorScheme.surfaceContainer.copy(alpha = 0.25f),
-                            ),
-                        )
-                    } else {
-                        Modifier
-                    }
-                )
                 .padding(vertical = 28.dp, horizontal = 20.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {

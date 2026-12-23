@@ -96,13 +96,12 @@ private val HeaderSheenLight = Brush.verticalGradient(
     0f to Color.White.copy(alpha = 0.16f),
     0.55f to Color.Transparent,
 )
-private val SignaturePressGlowColors = listOf(Color(0xFFFF6B7A).copy(alpha = 0.24f), Color.Transparent)
 private val SignatureHeaderSheenDark = Brush.verticalGradient(
-    0f to Color(0xFFFF6B7A).copy(alpha = 0.11f),
+    0f to Color.White.copy(alpha = 0.08f),
     0.55f to Color.Transparent,
 )
 private val SignatureHeaderSheenLight = Brush.verticalGradient(
-    0f to Color(0xFFD4193C).copy(alpha = 0.12f),
+    0f to Color(0xFFB60016).copy(alpha = 0.08f),
     0.55f to Color.Transparent,
 )
 
@@ -562,12 +561,12 @@ fun Modifier.drawInteractiveGlass(
 ): Modifier {
     val safeShape = lensSafeGlassShape(shape)
     val baseScrim = when {
-        signatureTheme && isDark -> Color(0xFF2B010B)
-        signatureTheme -> Color(0xFFFFE7EA)
+        signatureTheme && isDark -> Color(0xFF830010)
+        signatureTheme -> Color(0xFFF9E6E8)
         isDark -> Color.Black
         else -> Color.White
     }
-    val glowColors = if (signatureTheme) SignaturePressGlowColors else PressGlowColors
+    val glowColors = PressGlowColors
     return this
         .drawBackdrop(
             backdrop = backdrop,
@@ -671,8 +670,8 @@ fun Modifier.headerLiquidGlass(
     val safeShape = remember(shape) { lensSafeGlassShape(shape) }
     val tintColor = remember(isDark, isSignature) {
         when {
-            isSignature && isDark -> Color(0xFF2B010B).copy(alpha = 0.44f)
-            isSignature -> Color(0xFFFFE7EA).copy(alpha = 0.56f)
+            isSignature && isDark -> Color(0xFF67000B).copy(alpha = 0.54f)
+            isSignature -> Color(0xFFF9E6E8).copy(alpha = 0.62f)
             else -> (if (isDark) Color.Black else Color.White).copy(
                 alpha = if (isDark) HeaderGlassRecipe.TINT_DARK else HeaderGlassRecipe.TINT_LIGHT,
             )
@@ -730,8 +729,8 @@ internal fun navigationRailTint(
     alpha: Float = if (isDark) 0.32f else 0.30f,
     signatureTheme: Boolean = false,
 ): Color = when {
-    signatureTheme && isDark -> Color(0xFF2B010B).copy(alpha = (alpha + 0.10f).coerceAtMost(0.65f))
-    signatureTheme -> Color(0xFFFFE7EA).copy(alpha = (alpha + 0.10f).coerceAtMost(0.65f))
+    signatureTheme && isDark -> Color(0xFF67000B).copy(alpha = (alpha + 0.16f).coerceAtMost(0.72f))
+    signatureTheme -> Color(0xFFF9E6E8).copy(alpha = (alpha + 0.12f).coerceAtMost(0.68f))
     isDark -> Color(0xFF111319).copy(alpha = alpha)
     else -> Color.White.copy(alpha = alpha)
 }

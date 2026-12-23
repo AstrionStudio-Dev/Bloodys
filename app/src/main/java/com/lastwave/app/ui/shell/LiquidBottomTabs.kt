@@ -73,6 +73,7 @@ import com.kyant.backdrop.shadow.InnerShadow
 import com.kyant.backdrop.shadow.Shadow
 import com.kyant.shapes.Capsule
 import com.lastwave.app.ui.theme.LocalIsDarkTheme
+import com.lastwave.app.ui.theme.LocalIsLastWaveTheme
 import com.lastwave.app.ui.theme.isDeviceGlassCapable
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.drop
@@ -405,9 +406,10 @@ internal fun LiquidBottomTabsBar(
     modifier: Modifier = Modifier,
 ) {
     val isDark = LocalIsDarkTheme.current
+    val isSignatureDark = LocalIsLastWaveTheme.current && isDark
     val glassCapable = isDeviceGlassCapable()
-    val accentColor = MaterialTheme.colorScheme.primary
-    val inactiveColor = MaterialTheme.colorScheme.onSurface.copy(alpha = if (isDark) 0.85f else 0.78f)
+    val accentColor = if (isSignatureDark) Color.White else MaterialTheme.colorScheme.primary
+    val inactiveColor = if (isSignatureDark) Color(0xFFF2D4D7) else MaterialTheme.colorScheme.onSurface.copy(alpha = if (isDark) 0.85f else 0.78f)
 
     Box(
         modifier = modifier
@@ -472,7 +474,7 @@ internal fun LiquidBottomTabsPill(
     val isDark = LocalIsDarkTheme.current
     val isLightTheme = !isDark
     val glassCapable = isDeviceGlassCapable()
-    val accentColor = MaterialTheme.colorScheme.primary
+    val accentColor = if (LocalIsLastWaveTheme.current && isDark) Color.White else MaterialTheme.colorScheme.primary
     val containerColor = when {
         !glassCapable -> MaterialTheme.colorScheme.surfaceContainerHigh
         isLightTheme -> MaterialTheme.colorScheme.surfaceContainerLowest.copy(alpha = 0.45f)

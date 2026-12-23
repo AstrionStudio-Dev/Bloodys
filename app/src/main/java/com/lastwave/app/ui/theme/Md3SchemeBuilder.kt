@@ -287,134 +287,126 @@ object Md3SchemeBuilder {
         buildLightScheme("#777777", liquidGlass)
 
     /**
-     * Bloody's World Signature Dark Scheme: Cherry Cola & Deep Rose aesthetic.
+     * Bloody's World Signature Dark Scheme: 6-color crimson palette.
      */
     fun buildLastWaveDarkScheme(
         amoled: Boolean,
         @Suppress("UNUSED_PARAMETER") liquidGlass: Boolean = false,
         useLegacyColors: Boolean = false,
     ): ColorScheme {
-        // Cherry Cola palette
-        val cherryBg = Color(0xFF2B010B)
-        val cherrySurfaceHigh = Color(0xFF540012)
-        val cherryContainer = Color(0xFF8F001A)
-        val cherryAccent = Color(0xFFD4193C)
-        val cherryGlow = Color(0xFFFF6B7A)
-        val cherryText = Color(0xFFFFE7EA)
+        val primaryBg = Color(0xFF4D0008)
+        val secondaryBg = Color(0xFF67000B)
+        val elevatedSurface = Color(0xFF830010)
+        val secondaryAccent = Color(0xFF9D0013)
+        val primaryAccent = Color(0xFFB60016)
+        val activeHighlight = Color(0xFFD00018)
 
-        // Deep Rose palette
-        val deepRoseLowest = Color(0xFF1D1015)
-        val deepRoseCard = Color(0xFF421B29)
-        val deepRoseMuted = Color(0xFF702B40)
-        val deepRoseOutline = Color(0xFFA64C61)
-        val deepRoseSecondary = Color(0xFFD28B96)
-        val deepRoseHighlight = Color(0xFFF1DDE0)
+        val pureWhite = Color.White
+        val softText = Color(0xFFF2D4D7)
 
-        val backgroundCol = if (amoled) Color.Black else cherryBg
-        val surfaceCol = if (amoled) Color.Black else cherryBg
-        val surfaceLowCol = if (amoled) Color.Black else deepRoseCard
-        val surfaceLowestCol = if (amoled) Color.Black else deepRoseLowest
+        val backgroundCol = if (amoled) Color.Black else primaryBg
+        val surfaceCol = if (amoled) Color.Black else primaryBg
+        val surfaceLowCol = if (amoled) Color.Black else secondaryBg
+        val surfaceLowestCol = if (amoled) Color.Black else secondaryBg
 
         return darkColorScheme(
-            primary = cherryGlow,
-            onPrimary = cherryBg,
-            primaryContainer = cherryContainer,
-            onPrimaryContainer = cherryText,
+            primary = primaryAccent,
+            onPrimary = pureWhite,
+            primaryContainer = activeHighlight,
+            onPrimaryContainer = pureWhite,
 
-            secondary = deepRoseSecondary,
-            onSecondary = cherryBg,
-            secondaryContainer = cherrySurfaceHigh,
-            onSecondaryContainer = deepRoseHighlight,
+            secondary = softText,
+            onSecondary = primaryBg,
+            secondaryContainer = secondaryAccent,
+            onSecondaryContainer = pureWhite,
 
-            tertiary = cherryAccent,
-            onTertiary = cherryText,
-            tertiaryContainer = deepRoseMuted,
-            onTertiaryContainer = deepRoseHighlight,
+            tertiary = activeHighlight,
+            onTertiary = pureWhite,
+            tertiaryContainer = elevatedSurface,
+            onTertiaryContainer = pureWhite,
 
             error = Color(0xFFFFB4AB),
-            errorContainer = cherryContainer,
-            onErrorContainer = cherryText,
-            onError = cherryBg,
+            errorContainer = primaryAccent,
+            onErrorContainer = pureWhite,
+            onError = primaryBg,
 
             background = backgroundCol,
-            onBackground = cherryText,
+            onBackground = pureWhite,
             surface = surfaceCol,
-            onSurface = cherryText,
-            surfaceContainer = if (amoled) AmoledSurfaceContainer else deepRoseCard,
-            surfaceContainerHigh = if (amoled) AmoledSurfaceContainerHigh else cherrySurfaceHigh,
-            surfaceContainerHighest = if (amoled) AmoledSurfaceContainerHighest else deepRoseMuted,
+            onSurface = pureWhite,
+            surfaceContainer = if (amoled) AmoledSurfaceContainer else elevatedSurface,
+            surfaceContainerHigh = if (amoled) AmoledSurfaceContainerHigh else elevatedSurface,
+            surfaceContainerHighest = if (amoled) AmoledSurfaceContainerHighest else secondaryAccent,
             surfaceContainerLow = surfaceLowCol,
             surfaceContainerLowest = surfaceLowestCol,
-            surfaceVariant = if (amoled) AmoledSurfaceVariant else deepRoseMuted,
-            onSurfaceVariant = deepRoseSecondary,
+            surfaceVariant = if (amoled) AmoledSurfaceVariant else elevatedSurface,
+            onSurfaceVariant = softText,
 
-            outline = deepRoseOutline,
-            outlineVariant = deepRoseMuted,
+            outline = secondaryAccent,
+            outlineVariant = elevatedSurface,
 
-            inverseSurface = deepRoseHighlight,
-            inverseOnSurface = deepRoseLowest,
-            inversePrimary = cherryAccent,
+            inverseSurface = pureWhite,
+            inverseOnSurface = primaryBg,
+            inversePrimary = primaryAccent,
             scrim = Color.Black,
         )
     }
 
     /**
-     * Bloody's World Signature Light Scheme: Cherry Cola blush & Deep Rose tones.
+     * Bloody's World Signature Light Scheme: crimson accents on clean light surfaces.
      */
     fun buildLastWaveLightScheme(@Suppress("UNUSED_PARAMETER") liquidGlass: Boolean = false): ColorScheme {
-        val cherryBgDark = Color(0xFF2B010B)
-        val cherrySurfaceDark = Color(0xFF540012)
-        val cherryPrimary = Color(0xFF8F001A)
-        val cherryAccent = Color(0xFFD4193C)
-        val cherryGlow = Color(0xFFFF6B7A)
-        val cherryLight = Color(0xFFFFE7EA)
+        val primaryBg = Color(0xFF4D0008)
+        val secondaryBg = Color(0xFF67000B)
+        val elevatedSurface = Color(0xFF830010)
+        val secondaryAccent = Color(0xFF9D0013)
+        val primaryAccent = Color(0xFFB60016)
+        val activeHighlight = Color(0xFFD00018)
 
-        val deepRoseDark = Color(0xFF1D1015)
-        val deepRoseDeep = Color(0xFF421B29)
-        val deepRoseMuted = Color(0xFF702B40)
-        val deepRoseOutline = Color(0xFFA64C61)
-        val deepRoseMid = Color(0xFFD28B96)
-        val deepRoseLight = Color(0xFFF1DDE0)
+        val pureWhite = Color.White
+        val lightSurface = Color(0xFFFFF5F6)
+        val lightContainer = Color(0xFFF9E6E8)
+        val lightContainerHigh = Color(0xFFF2D4D7)
 
         return lightColorScheme(
-            primary = cherryPrimary,
-            onPrimary = cherryLight,
-            primaryContainer = cherryGlow,
-            onPrimaryContainer = cherryBgDark,
+            primary = primaryAccent,
+            onPrimary = pureWhite,
+            primaryContainer = activeHighlight,
+            onPrimaryContainer = pureWhite,
 
-            secondary = deepRoseMuted,
-            onSecondary = deepRoseLight,
-            secondaryContainer = deepRoseMid,
-            onSecondaryContainer = deepRoseDark,
+            secondary = secondaryAccent,
+            onSecondary = pureWhite,
+            secondaryContainer = lightContainerHigh,
+            onSecondaryContainer = primaryBg,
 
-            tertiary = cherryAccent,
-            onTertiary = cherryLight,
-            tertiaryContainer = cherrySurfaceDark,
-            onTertiaryContainer = cherryLight,
+            tertiary = elevatedSurface,
+            onTertiary = pureWhite,
+            tertiaryContainer = secondaryBg,
+            onTertiaryContainer = pureWhite,
 
             error = Color(0xFFBA1A1A),
-            errorContainer = cherryLight,
-            onErrorContainer = cherryBgDark,
-            onError = cherryLight,
+            errorContainer = lightContainer,
+            onErrorContainer = primaryBg,
+            onError = pureWhite,
 
-            background = cherryLight,
-            onBackground = cherryBgDark,
-            surface = cherryLight,
-            onSurface = deepRoseDark,
-            surfaceContainer = deepRoseLight,
-            surfaceContainerHigh = Color(0xFFEAD0D5),
-            surfaceContainerHighest = deepRoseMid,
-            surfaceContainerLow = Color(0xFFFFEFF1),
-            surfaceContainerLowest = Color(0xFFFFF7F8),
-            surfaceVariant = deepRoseLight,
-            onSurfaceVariant = deepRoseDeep,
+            background = lightSurface,
+            onBackground = primaryBg,
+            surface = lightSurface,
+            onSurface = primaryBg,
+            surfaceContainer = lightContainer,
+            surfaceContainerHigh = lightContainerHigh,
+            surfaceContainerHighest = Color(0xFFE8C2C6),
+            surfaceContainerLow = Color(0xFFFFFAFB),
+            surfaceContainerLowest = pureWhite,
+            surfaceVariant = lightContainer,
+            onSurfaceVariant = secondaryBg,
 
-            outline = deepRoseOutline,
-            outlineVariant = deepRoseMid,
+            outline = secondaryAccent,
+            outlineVariant = lightContainerHigh,
 
-            inverseSurface = cherryBgDark,
-            inverseOnSurface = cherryLight,
-            inversePrimary = cherryGlow,
+            inverseSurface = primaryBg,
+            inverseOnSurface = pureWhite,
+            inversePrimary = activeHighlight,
             scrim = Color.Black,
         )
     }

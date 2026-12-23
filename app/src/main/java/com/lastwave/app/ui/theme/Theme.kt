@@ -29,18 +29,13 @@ import androidx.core.view.WindowCompat
 import com.lastwave.app.data.repository.ThemeUiState
 
 import androidx.compose.foundation.isSystemInDarkTheme
-import androidx.compose.foundation.layout.Box
 import androidx.compose.runtime.staticCompositionLocalOf
-import androidx.compose.ui.draw.drawBehind
-import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.Color
 import com.lastwave.app.data.local.AppFont
 import com.lastwave.app.data.local.ThemeMode
 
 /** Shared composition local indicating whether the active theme is dark mode. */
 val LocalIsDarkTheme = staticCompositionLocalOf { true }
-/** Shared composition local indicating whether the Cherry Cola Signature UI theme is active. */
+/** Shared composition local indicating whether the Signature UI theme is active. */
 val LocalIsLastWaveTheme = staticCompositionLocalOf { false }
 /** Shared composition local indicating whether bottom navigation tabs are hidden. */
 val LocalHideNavTabs = staticCompositionLocalOf { false }
@@ -149,36 +144,7 @@ fun LastWaveTheme(
                 LocalIsDarkTheme provides isDark,
                 LocalIsLastWaveTheme provides themeState.isLastWaveTheme,
             ) {
-                if (themeState.isLastWaveTheme && isDark && !themeState.amoled) {
-                    Box(
-                        modifier = Modifier
-                            .fillMaxSize()
-                            .drawBehind {
-                                drawRect(
-                                    brush = Brush.verticalGradient(
-                                        0f to Color(0xFF540012).copy(alpha = 0.34f),
-                                        0.38f to Color(0xFF2B010B).copy(alpha = 0.14f),
-                                        1f to Color(0xFF1D1015).copy(alpha = 0.42f),
-                                    ),
-                                )
-                                drawCircle(
-                                    brush = Brush.radialGradient(
-                                        colors = listOf(
-                                            Color(0xFF8F001A).copy(alpha = 0.22f),
-                                            Color(0xFF421B29).copy(alpha = 0.08f),
-                                            Color.Transparent,
-                                        ),
-                                        center = Offset(size.width * 0.5f, 0f),
-                                        radius = size.maxDimension * 0.72f,
-                                    ),
-                                )
-                            },
-                    ) {
-                        content()
-                    }
-                } else {
-                    content()
-                }
+                content()
             }
         }
     }

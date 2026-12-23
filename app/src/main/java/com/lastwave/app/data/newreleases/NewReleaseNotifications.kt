@@ -135,7 +135,7 @@ object NewReleaseNotifications {
             release.author?.takeIf(String::isNotBlank)?.let { "${release.title} · $it" } ?: release.title
         }
         val notification = NotificationCompat.Builder(context, CHANNEL_ID)
-            .setSmallIcon(R.drawable.ic_wave_widget_music)
+            .setSmallIcon(R.drawable.ic_lastwave_logo_mono)
             .setContentTitle(context.getString(R.string.release_notifications_title))
             .setContentText(lines.first())
             .setStyle(NotificationCompat.InboxStyle().also { style -> lines.forEach(style::addLine) })

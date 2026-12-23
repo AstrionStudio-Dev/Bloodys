@@ -188,8 +188,8 @@ class ThemePreferences @Inject constructor(
         dataStore.edit {
             it[Keys.LASTWAVE_THEME] = enabled
             if (enabled) {
-                it[Keys.ACCENT_COLOR] = "#D4193C"
-                it[Keys.ACCENT_LIGHT] = "#FF6B7A"
+                it[Keys.ACCENT_COLOR] = "#B60016"
+                it[Keys.ACCENT_LIGHT] = "#D00018"
                 it[Keys.ACCENT_MODE] = AccentMode.MANUAL.storageValue
             }
         }
