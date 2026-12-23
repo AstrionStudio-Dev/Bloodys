@@ -666,14 +666,28 @@ sentry {
     }
 }
 
-val debugApkOutputDir = layout.buildDirectory.dir("outputs/apk/debug")
-tasks.matching { it.name == "assembleDebug" }.configureEach {
-    doLast {
-        val dir = debugApkOutputDir.get().asFile
-        val src = File(dir, "app-debug.apk")
-        val dst = File(dir, "BloodysWorld-1.0.apk")
+abstract class RenameDebugApkTask : DefaultTask() {
+    @get:org.gradle.api.tasks.InputFile
+    abstract val sourceApk: RegularFileProperty
+
+    @get:OutputFile
+    abstract val targetApk: RegularFileProperty
+
+    @TaskAction
+    fun copyApk() {
+        val src = sourceApk.get().asFile
+        val dst = targetApk.get().asFile
         if (src.isFile) {
+            dst.parentFile?.mkdirs()
             src.copyTo(dst, overwrite = true)
         }
     }
+}
+
+val copyBloodysWorldDebugApk = tasks.register<RenameDebugApkTask>("copyBloodysWorldDebugApk") {
+    sourceApk.set(layout.buildDirectory.file("outputs/apk/debug/app-debug.apk"))
+    targetApk.set(layout.buildDirectory.file("outputs/apk/debug/BloodysWorld-1.0.apk"))
+}
+tasks.matching { it.name == "assembleDebug" }.configureEach {
+    finalizedBy(copyBloodysWorldDebugApk)
 }
