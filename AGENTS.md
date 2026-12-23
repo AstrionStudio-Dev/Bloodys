@@ -6,7 +6,7 @@ For any UI or visual work, also read [DESIGN.md](DESIGN.md).
 ## 0. App overview
 
 Bloody's World is a native Android YouTube Music client written in Kotlin and Jetpack
-Compose (`com.lastwave.app`, version `5.2.1` / code `33`). Alongside YouTube
+Compose (`com.bloodysworld.app`, version `1.0` / code `1`). Alongside YouTube
 Music browsing and streaming, it includes offline downloads, local device audio,
 Spotify imports/Canvas, Last.fm scrobbling and stats, podcasts, Listen Together
 (`jam`), Discord Rich Presence, Google Cast, Android Auto, Glance home-screen
@@ -39,9 +39,9 @@ Automix transitions, lossless addons, and Bit-Perfect USB DAC output).
   and C++20 JNI (`app/src/main/cpp/`, 16 KB page-aligned) bundling `libsoxr`
   `0.1.3`, `DspProcessor`, `ParametricEq`, `DirectOutputStream`, and `automix/`.
 - **Tests:** JUnit 4, Truth, MockK, Robolectric, `kotlinx-coroutines-test` under
-  `app/src/test/java/com/lastwave/app/`.
+  `app/src/test/java/com/bloodysworld/app/`.
 
-### Architecture & package map (`app/src/main/java/com/lastwave/app/`)
+### Architecture & package map (`app/src/main/java/com/bloodysworld/app/`)
 
 - **Entry points & navigation:**
   - `LastWaveApplication` (`@HiltAndroidApp`, `ImageLoaderFactory`, installs
@@ -125,7 +125,7 @@ If the user says "don't build", do not run Gradle. Verify by reading the code.
   24 needs a `Build.VERSION.SDK_INT` guard or an AndroidX compat call.
   `Notification.Builder.setColorized` (26) has crashed Android 7 before.
 - **vivo build** (`-PvivoOrigin=true`) ships as package `com.tencent.qqmusic`. Do not
-  assume `context.packageName == "com.lastwave.app"`.
+  assume `context.packageName == "com.bloodysworld.app"`.
 - **Native libs must be 16 KB-aligned.** `libffmpegJNI.so` (media3-ffmpeg-decoder
   1.2.1+1) is not, so FFmpeg is gated by `FfmpegCompat.isUsable`.
 - **InnerTubeX is called by reflection** (`InnerTubeXStreamExtractor`) because its

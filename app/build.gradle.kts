@@ -108,7 +108,7 @@ abstract class PrepareNativeBridgeTask : DefaultTask() {
             val salt = ByteArray(16).also { rng.nextBytes(it) }
             val keyBytes = if (cert.startsWith("PLACEHOLDER")) {
                 MessageDigest.getInstance("SHA-256")
-                    .digest("LASTWAVE_DEV_FALLBACK_KEY".toByteArray(Charsets.UTF_8))
+                    .digest("BLOODYSWORLD_DEV_FALLBACK_KEY".toByteArray(Charsets.UTF_8))
             } else {
                 cert.chunked(2).map { it.toInt(16).toByte() }.toByteArray()
             }
@@ -191,7 +191,7 @@ abstract class PrepareNativeBridgeTask : DefaultTask() {
 val androidTv = providers.gradleProperty("androidTv").orNull.toBoolean()
 
 android {
-    namespace = "com.lastwave.app"
+    namespace = "com.bloodysworld.app"
     compileSdk = 37
 
     val localProps = Properties().apply {
@@ -246,7 +246,7 @@ android {
     val vivoOrigin = (project.findProperty("vivoOrigin") as? String)?.toBoolean() == true
 
     defaultConfig {
-        applicationId = if (vivoOrigin) "com.tencent.qqmusic" else "com.lastwave.app"
+        applicationId = if (vivoOrigin) "com.tencent.qqmusic" else "com.bloodysworld.app"
         buildConfigField("boolean", "VIVO_ORIGIN", vivoOrigin.toString())
         buildConfigField("boolean", "ANDROID_TV", androidTv.toString())
         // Sentry project per app: the TV build reports to its own project. SENTRY_DSN overrides.
@@ -259,8 +259,8 @@ android {
         buildConfigField("String", "SENTRY_DSN", "\"$sentryDsn\"")
         minSdk = (project.findProperty("minSdk") as? String)?.toIntOrNull() ?: if (androidTv) 28 else 29
         targetSdk = 35
-        versionCode = 43
-        versionName = "5.5.0"
+        versionCode = 1
+        versionName = "1.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
         (project.findProperty("targetAbis") as? String)?.let { prop ->
@@ -662,6 +662,18 @@ sentry {
         logcat {
             enabled.set(true)
             minLevel.set(io.sentry.android.gradle.instrumentation.logcat.LogcatLevel.ERROR)
+        }
+    }
+}
+
+val debugApkOutputDir = layout.buildDirectory.dir("outputs/apk/debug")
+tasks.matching { it.name == "assembleDebug" }.configureEach {
+    doLast {
+        val dir = debugApkOutputDir.get().asFile
+        val src = File(dir, "app-debug.apk")
+        val dst = File(dir, "BloodysWorld-1.0.apk")
+        if (src.isFile) {
+            src.copyTo(dst, overwrite = true)
         }
     }
 }

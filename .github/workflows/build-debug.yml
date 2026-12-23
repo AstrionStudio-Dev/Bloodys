@@ -36,25 +36,42 @@ jobs:
       - name: Grant Gradle execute permission
         run: chmod +x gradlew
 
-      - name: Run Unit Tests
+      - name: Run Unit Tests (App, Core & Wear)
         env:
           TEST_JAVA_VERSION: '21'
         run: >-
-          ./gradlew :app:testDebugUnitTest
+          ./gradlew :app:testDebugUnitTest :core:testDebugUnitTest :wear:testDebugUnitTest
           -Dorg.gradle.jvmargs="${GRADLE_HEAP} -XX:+UseParallelGC -XX:MaxMetaspaceSize=1g"
           -Dkotlin.daemon.jvmargs="${KOTLIN_HEAP} -XX:+UseParallelGC"
           --parallel --build-cache --max-workers="${GRADLE_MAX_WORKERS}" --stacktrace
 
-      - name: Build Debug APK
+      - name: Build Debug APK & Verify Wear / TV Compilation
         run: >-
-          ./gradlew :app:assembleDebug
+          ./gradlew :app:assembleDebug :wear:compileDebugKotlin
+          -Dorg.gradle.jvmargs="${GRADLE_HEAP} -XX:+UseParallelGC -XX:MaxMetaspaceSize=1g"
+          -Dkotlin.daemon.jvmargs="${KOTLIN_HEAP} -XX:+UseParallelGC"
+          --parallel --build-cache --max-workers="${GRADLE_MAX_WORKERS}" --stacktrace &&
+          ./gradlew :app:compileDebugKotlin -PandroidTv=true
           -Dorg.gradle.jvmargs="${GRADLE_HEAP} -XX:+UseParallelGC -XX:MaxMetaspaceSize=1g"
           -Dkotlin.daemon.jvmargs="${KOTLIN_HEAP} -XX:+UseParallelGC"
           --parallel --build-cache --max-workers="${GRADLE_MAX_WORKERS}" --stacktrace
+
+      - name: Verify APK metadata
+        run: |
+          APK="app/build/outputs/apk/debug/BloodysWorld-1.0.apk"
+          test -f "$APK"
+          AAPT2=$(find "${ANDROID_HOME:-$ANDROID_SDK_ROOT}/build-tools" -name aapt2 | sort -V | tail -n 1)
+          if [ -n "$AAPT2" ]; then
+            BADGING=$("$AAPT2" dump badging "$APK")
+            echo "$BADGING" | head -n 5
+            echo "$BADGING" | grep -q "name='com.bloodysworld.app'"
+            echo "$BADGING" | grep -q "versionCode='1'"
+            echo "$BADGING" | grep -q "versionName='1.0'"
+          fi
 
       - name: Upload Debug APK
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: BloodysWorld-debug-apk
-          path: app/build/outputs/apk/debug/app-debug.apk
+          name: BloodysWorld-1.0
+          path: app/build/outputs/apk/debug/BloodysWorld-1.0.apk
           if-no-files-found: error

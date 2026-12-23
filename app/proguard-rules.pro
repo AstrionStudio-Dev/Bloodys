@@ -9,17 +9,17 @@
 -keepattributes *Annotation*, Signature, InnerClasses, EnclosingMethod
 
 # JNI exports use the Kotlin class and method names verbatim.
--keep class com.lastwave.app.playback.NativeAudioEngine { *; }
--keep class com.lastwave.app.data.lossless.NativeSecrets { *; }
+-keep class com.bloodysworld.app.playback.NativeAudioEngine { *; }
+-keep class com.bloodysworld.app.data.lossless.NativeSecrets { *; }
 
 # kotlinx.serialization: keep generated serializers and Serializable models
--keepclassmembers class com.lastwave.app.** {
+-keepclassmembers class com.bloodysworld.app.** {
     *** Companion;
 }
--keepclasseswithmembers class com.lastwave.app.** {
+-keepclasseswithmembers class com.bloodysworld.app.** {
     kotlinx.serialization.KSerializer serializer(...);
 }
--keep,includedescriptorclasses class com.lastwave.app.**$$serializer { *; }
+-keep,includedescriptorclasses class com.bloodysworld.app.**$$serializer { *; }
 -keepclassmembers @kotlinx.serialization.Serializable class * {
     *** Companion;
     kotlinx.serialization.KSerializer serializer(...);
@@ -41,7 +41,7 @@
 -keep class * extends androidx.glance.appwidget.action.ActionCallback { *; }
 -keep class * extends androidx.glance.appwidget.GlanceAppWidget { *; }
 -keep class * extends androidx.glance.appwidget.GlanceAppWidgetReceiver { *; }
--keep class com.lastwave.app.widget.** { *; }
+-keep class com.bloodysworld.app.widget.** { *; }
 
 # HTML parsing used by Genius lyrics / sanitizer
 -keep class org.jsoup.** { *; }
@@ -81,10 +81,10 @@
 # Keep all InnerTube Search, Browse, and Music JSON data models
 -keep @androidx.annotation.Keep class * { *; }
 -keepclassmembers @androidx.annotation.Keep class * { *; }
--keep class com.lastwave.app.data.music.** { *; }
--keepclassmembers class com.lastwave.app.data.music.** { *; }
--keep class com.lastwave.app.data.podcast.** { *; }
--keepclassmembers class com.lastwave.app.data.podcast.** { *; }
+-keep class com.bloodysworld.app.data.music.** { *; }
+-keepclassmembers class com.bloodysworld.app.data.music.** { *; }
+-keep class com.bloodysworld.app.data.podcast.** { *; }
+-keepclassmembers class com.bloodysworld.app.data.podcast.** { *; }
 
 
 # Keep Media3 FFmpeg extension classes constructed directly or via reflection.
@@ -98,5 +98,5 @@
 -dontobfuscate
 
 # Keep Wear OS Data Layer listener and shared protocol models
--keep class com.lastwave.core.sync.** { *; }
+-keep class com.bloodysworld.core.sync.** { *; }
 -keep class * extends com.google.android.gms.wearable.WearableListenerService { <init>(...); }
